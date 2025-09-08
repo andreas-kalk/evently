@@ -1,0 +1,49 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_tbl_request_product_option
+      author: AKA
+      changes:
+        - createTable:
+            tableName: request_product_option
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                      nullable: false
+                      primaryKey: true
+              - column:
+                  name: request_product_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: option_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price
+                  type: decimal(10,2)
+                  constraints:
+                      nullable: false
+              - column:
+                  name: quantity
+                  type: integer
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: request_product_option
+            baseColumnNames: request_product_id
+            referencedTableName: request_product
+            referencedColumnNames: id
+            constraintName: fk_request_product_option_product
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: request_product_option
+            baseColumnNames: option_id
+            referencedTableName: product_option
+            referencedColumnNames: id
+            constraintName: fk_request_product_option_option
+            onDelete: NO ACTION
+            onUpdate: NO ACTION

@@ -1,0 +1,37 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_tbl_product_image
+      author: AKA
+      changes:
+        - createTable:
+            tableName: product_image
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_product_image
+              - column:
+                  name: product_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: image_name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: position
+                  type: integer
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: product_image
+            baseColumnNames: product_id
+            referencedTableName: product
+            referencedColumnNames: id
+            constraintName: fk_product_image_product
+            onDelete: CASCADE

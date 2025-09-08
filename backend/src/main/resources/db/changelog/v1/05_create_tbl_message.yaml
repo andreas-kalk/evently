@@ -1,0 +1,59 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_tbl_message
+      author: AKA
+      changes:
+        - createTable:
+            tableName: message
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_message
+              - column:
+                  name: created_at
+                  type: datetime
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: email
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: phone
+                  type: varchar(70)
+              - column:
+                  name: subject
+                  type: varchar(200)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: messageText
+                  type: varchar(5000)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: confirmed
+                  type: boolean
+              - column:
+                  name: notified
+                  type: boolean
+  - changeSet:
+      id: add_tbl_clm_status
+      author: AKA
+      changes:
+        - addColumn:
+            tableName: message
+            columns:
+              - column:
+                  name: status
+                  type: varchar(15)

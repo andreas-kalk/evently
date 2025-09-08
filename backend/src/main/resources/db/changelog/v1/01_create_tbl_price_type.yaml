@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_tbl_price_type
+      author: AKA
+      changes:
+        - createTable:
+            tableName: price_type
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_price_type
+              - column:
+                  name: name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: label
+                  type: varchar(15)
+                  constraints:
+                    nullable: false

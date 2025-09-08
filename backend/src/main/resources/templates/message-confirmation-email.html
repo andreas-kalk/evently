@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danke für Ihre Anfrage</title>
+    <style>
+        :root {
+            --primary-main: #E67E22;
+            --primary-dark: #CA6D1D;
+            --text-primary: #1A1A1A;
+            --background-default: #FAFAFA;
+            --font-primary: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--background-default);
+            margin: 0;
+            padding: 0;
+            color: var(--text-primary);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo img {
+            max-width: 180px;
+            height: auto;
+        }
+
+        h2 {
+            color: var(--primary-main);
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        a {
+            color: var(--primary-main);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--primary-dark);
+        }
+
+        .button {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary-main), var(--primary-dark));
+            color: #fff;
+            padding: 12px 24px;
+            margin-top: 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .button:hover {
+            background: linear-gradient(to right, var(--primary-dark), #B8611A);
+        }
+
+        .product-summary {
+            background-color: #F5F5F5;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+        }
+
+        .product-summary h3 {
+            margin-top: 0;
+            color: var(--primary-main);
+        }
+
+        .product-summary ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+
+            h2 {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="logo">
+        <img th:src="@{${logoUrl}}" alt="event-ly Logo">
+    </div>
+    <h2>Danke für Ihre Anfrage, <span th:text="${customerName}">Kunde</span>!</h2>
+    <p>Wir haben Ihre Nachricht erhalten und melden uns schnellstmöglich bei Ihnen.</p>
+
+    <p>
+        📞 <strong>Telefon:</strong> <a th:href="'tel:' + ${phoneNumber}" th:text="${phoneNumber}">0421 9899 123</a><br>
+        🌐 <strong>Website:</strong> <a th:href="${websiteUrl}" target="_blank" th:text="${websiteUrl}">www.event-ly.de</a>
+    </p>
+    <p>Weitere Informationen zu unseren Angeboten finden Sie jederzeit online.</p>
+    <p>Bei Rückfragen stehen wir Ihnen gerne zur Verfügung.</p>
+    <p>Mit freundlichen Grüßen<br><strong>Ihr event-ly Team</strong></p>
+</div>
+</body>
+</html>

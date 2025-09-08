@@ -1,0 +1,97 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_tbl_product
+      author: AKA
+      changes:
+        - createTable:
+            tableName: product
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_product
+              - column:
+                  name: product_category_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: short_text
+                  type: varchar(100)
+              - column:
+                  name: description
+                  type: varchar(5000)
+                  constraints:
+                      nullable: false
+              - column:
+                  name: available
+                  type: boolean
+              - column:
+                  name: image_name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: product
+            baseColumnNames: product_category_id
+            referencedTableName: product_category
+            referencedColumnNames: id
+            constraintName: fk_product_product_category
+  - changeSet:
+      id: create_tbl_clm_key
+      author: AKA
+      changes:
+        - addColumn:
+            tableName: product
+            columns:
+              - column:
+                  name: key
+                  type: varchar(70)
+  - changeSet:
+      id: rename_tbl_clm_key
+      author: AKA
+      changes:
+        - renameColumn:
+            tableName: product
+            oldColumnName: key
+            newColumnName: search_key
+  - changeSet:
+      id: create_tbl_clms_web_metadata
+      author: AKA
+      changes:
+        - addColumn:
+            tableName: product
+            columns:
+            - column:
+                name: web_title
+                type: varchar(50)
+            - column:
+                name: web_description
+                type: varchar(255)
+            - column:
+                name: web_url
+                type: varchar(255)
+            - column:
+                name: web_image_url
+                type: varchar(255)
+            - column:
+                name: web_keywords
+                type: varchar(255)
+  - changeSet:
+      id: create_tbl_clm_last_modified
+      author: AKA
+      changes:
+        - addColumn:
+            tableName: product
+            columns:
+              - column:
+                  name: last_modified
+                  type: date

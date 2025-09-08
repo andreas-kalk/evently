@@ -1,0 +1,45 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_tbl_product_note
+      author: AKA
+      changes:
+        - createTable:
+            tableName: product_note
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_product_note
+              - column:
+                  name: product_id
+                  type: uniqueidentifier
+                  constraints:
+                      nullable: false
+              - column:
+                  name: type
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: title
+                  type: varchar(50)
+              - column:
+                  name: note
+                  type: varchar(500)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: idx
+                  type: integer
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: product_note
+            baseColumnNames: product_id
+            referencedTableName: product
+            referencedColumnNames: id
+            constraintName: fk_product_note_product
+            onDelete: CASCADE

@@ -1,0 +1,66 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_tbl_request
+      author: AKA
+      changes:
+        - createTable:
+            tableName: request
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_request
+              - column:
+                  name: created_at
+                  type: datetime
+                  constraints:
+                    nullable: false
+              - column:
+                  name: first_name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: email
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: phone
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: start_date
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: end_date
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: confirmed
+                  type: boolean
+              - column:
+                  name: notified
+                  type: boolean
+  - changeSet:
+      id: add_tbl_clm_status
+      author: AKA
+      changes:
+        - addColumn:
+            tableName: request
+            columns:
+              - column:
+                  name: status
+                  type: varchar(15)

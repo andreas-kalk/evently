@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_tbl_product_category
+      author: AKA
+      changes:
+        - createTable:
+            tableName: product_category
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_product_category
+              - column:
+                  name: name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
