@@ -1,7 +1,6 @@
 package com.kalk.evently.backend.api;
 
 import java.util.Collection;
-import java.util.UUID;
 
 import com.kalk.evently.backend.dto.ApiProtocol;
 import com.kalk.evently.backend.entity.ProductCategory;

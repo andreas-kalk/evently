@@ -1,0 +1,47 @@
+# robots.txt für event-ly.de
+# Eventausstattung & Catering für unvergessliche Veranstaltungen
+
+User-agent: *
+Allow: /
+
+# Wichtige Seiten für SEO
+Allow: /products
+Allow: /products/
+Allow: /products/*
+Allow: /catering
+Allow: /catering/
+Allow: /catering/*
+Allow: /gallery
+Allow: /contact
+
+# Verwaltungsseiten blockieren (falls vorhanden)
+Disallow: /admin/
+Disallow: /api/
+Disallow: /private/
+
+# Temporäre oder Test-Seiten blockieren
+Disallow: /test/
+Disallow: /dev/
+Disallow: /_next/
+Disallow: /assets/
+
+# Sitemap angeben (wenn vorhanden)
+# Sitemap: https://www.event-ly.de/sitemap.xml
+
+# Crawl-Delay für respektvolles Crawling
+Crawl-delay: 1
+
+# Spezifische Anweisungen für Google
+User-agent: Googlebot
+Allow: /
+
+# Spezifische Anweisungen für Bing
+User-agent: Bingbot
+Allow: /
+
+# Social Media Bots
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /

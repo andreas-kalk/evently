@@ -1,0 +1,384 @@
+{
+  "landingPage": {
+    "hero": {
+      "title": "From decoration to food – We make your event complete!",
+      "subtitle": "Professional event equipment, reliable delivery and support. Everything from one source.",
+      "cta": "Request Now"
+    },
+    "features": {
+      "flexibility": {
+        "title": "Flexibility",
+        "description": "We respond flexibly to your wishes."
+      },
+      "allInclusive": {
+        "title": "All Inclusive",
+        "description": "Everything you need in one package."
+      },
+      "highQuality": {
+        "title": "High-Quality Equipment",
+        "description": "Good quality – stylish and robust."
+      },
+      "fairPrices": {
+        "title": "Fair Prices",
+        "description": "Good quality at convincing prices."
+      }
+    },
+    "services": {
+      "title": "How we support your event",
+      "consultation": {
+        "title": "Consultation & Information",
+        "description": "Together we discuss your requirements and create an offer that suits your event."
+      },
+      "booking": {
+        "title": "Order and Reservation",
+        "description": "After selection, you can reserve the items with us. We ensure that all items are ready for your event."
+      },
+      "delivery": {
+        "title": "Delivery and Setup",
+        "description": "On request, we deliver the rented equipment directly to the event location and take care of professional setup."
+      },
+      "pickup": {
+        "title": "Pickup and Return",
+        "description": "On request, we pick up all rented items and ensure proper return, so you don't have to worry about anything."
+      }
+    },
+    "advantages": {
+      "title": "The advantages of renting from us",
+      "quality": {
+        "title": "Good Quality",
+        "description": "When selecting our rental items, we pay attention to good quality, which you will benefit from at your celebrations."
+      },
+      "fastDelivery": {
+        "title": "Fast Delivery",
+        "description": "We guarantee punctual delivery directly to your event location, so everything runs smoothly."
+      },
+      "fullService": {
+        "title": "Complete Service",
+        "description": "In addition to delivery, we can take over assembly and disassembly on request, so you can concentrate on the event."
+      },
+      "flexibility": {
+        "title": "Flexibility",
+        "description": "Rent only what you need, without long-term commitments – ideal for events of any type and size."
+      }
+    },
+    "contact": {
+      "title": "Contact Information",
+      "phone": "0176 36 30 42 38",
+      "description": "Call us or send us a request for your event.",
+      "cta": "To Contact Form"
+    }
+  },
+  "header": {
+    "navigation": {
+      "home": "Home",
+      "products": "Products",
+      "catering": "Catering",
+      "gallery": "Gallery",
+      "contact": "Contact",
+      "cart": "Cart",
+      "impressum": "Legal Notice"
+    },
+    "title": "Welcome to Evently",
+    "subtitle": "Your partner for unforgettable events"
+  },
+  "footer": {
+    "services": {
+      "header": "Our Service",
+      "products": "Product Catalog",
+      "catering": "Catering",
+      "contact": "Consultation & Planning",
+      "support": "24/7 Support"
+    },
+    "categories": {
+      "header": "Product Categories",
+      "events": "Event Furniture",
+      "sound": "Sound Technology",
+      "light": "Lighting Technology",
+      "gastronomy": "Gastronomy"
+    },
+    "contact": {
+      "header": "Contact",
+      "phone": "0176 36 30 42 38",
+      "mail": "info@evently.de",
+      "country": "Germany"
+    },
+    "company": {
+      "header": "event-ly",
+      "description": "Your reliable partner for professional event equipment. From decoration to food – we make your event unforgettable."
+    },
+    "copyright": "© 2025 Evently. All rights reserved. | ",
+    "navigation": {
+      "contact": "Contact",
+      "impressum": "Legal Notice"
+    }
+  },
+  "cartPage": {
+    "hero": {
+      "title": "Shopping Cart",
+      "subtitle": "Review your selected items"
+    },
+    "stepper": {
+      "one": "Review Cart",
+      "two": "Contact Data & Date",
+      "three": "Confirmation"
+    },
+    "success": "Thank you for your inquiry. We will contact you shortly.",
+    "emptyCart": {
+      "title": "Your cart is empty",
+      "description": "Discover our high-quality event items and add them to your cart.",
+      "ctaProducts": "Browse Inventory",
+      "ctaCatering": "Discover Catering"
+    },
+    "buttons": {
+      "home": "Back to Home",
+      "products": "More Products",
+      "submitting": "Sending inquiry...",
+      "submit": "Send Inquiry"
+    },
+    "errors": {
+      "noProducts": "Please add at least one product to the cart.",
+      "noContact": "Please fill in all contact details.",
+      "noDateRange": "Please select a date range."
+    },
+    "review": {
+      "title": "Your Selection ({{count}} items)",
+      "buttons": {
+        "remove": "Remove"
+      }
+    },
+    "summary": {
+      "title": "Order Summary",
+      "subTotal": "Subtotal ({{count}} items)",
+      "grandTotal": "Grand Total",
+      "finalPriceInfo": "Final price will be determined after consultation",
+      "ctaClear": "Clear Cart",
+      "note": "Note: This is an inquiry. You will receive a non-binding offer from us shortly."
+    }
+  },
+  "productsPage": {
+    "hero": {
+      "title": "Product Catalog",
+      "subtitle": "Discover our high-quality event items"
+    },
+    "loading": "Loading products...",
+    "search": {
+      "textPlaceholder": "Search for technology and equipment...",
+      "category": "Category",
+      "allCategories": "All Categories"
+    },
+    "sort": {
+      "label": "Sort by",
+      "name": "Name A-Z",
+      "priceLow": "Price ascending",
+      "priceHigh": "Price descending"
+    },
+    "noProducts": "No products found.",
+    "noProductsDescription": "Try different search terms or filters."
+  },
+  "productDetailPage": {
+    "loading": "Loading product...",
+    "notFound": "Product not found",
+    "notFoundCta": "Back to overview",
+    "availability": {
+      "inStock": "Request now",
+      "outOfStock": "Not available"
+    },
+    "prices": "View prices",
+    "options": {
+      "title": "Additional Options",
+      "label": "{{count}} additional option{{count > 1 ? 's' : ''}} bookable"
+    },
+    "rentalNotesTitle": "Notice for Renters",
+    "deliveryInfoTitle": "Pickup & Delivery",
+    "securityInfoTitle": "Deposit & Security"
+  },
+  "productCard": {
+    "details": "Details",
+    "rent": "Rent",
+    "notAvailable": "Not available",
+    "currentlyUnavailable": "Currently unavailable"
+  },
+  "productOptionsModal": {
+    "availableOptions": "Available Options",
+    "someOptionsRequired": "Some options are required",
+    "required": "Required",
+    "requiredOptionsAlert": "Please select all required options.",
+    "perDay": "/ day",
+    "addToCart": "Add to Cart",
+    "cancel": "Cancel",
+    "quantity": "Quantity"
+  },
+  "contactForm": {
+    "contactData": "Contact Data",
+    "firstName": "First Name",
+    "firstNamePlaceholder": "Your first name",
+    "lastName": "Last Name",
+    "lastNamePlaceholder": "Your last name",
+    "email": "Email",
+    "emailPlaceholder": "your.email@example.com",
+    "phone": "Phone",
+    "phonePlaceholder": "0123 456789"
+  },
+  "impressumPage": {
+    "title": "Legal Notice",
+    "hero": {
+      "title": "Legal Notice",
+      "description": "Legal information and details"
+    },
+    "section": {
+      "legal": {
+        "title": "Information according to § 5 TMG",
+        "company": {
+          "labelOwner": "Company name / Operator:",
+          "labelRepresentative": "Represented by:",
+          "name": "",
+          "owner": "Andreas Kalk",
+          "registration": "Commercial register: HRB 123456",
+          "vat": "VAT ID: DE123456789",
+          "taxNumber": "Tax number: 123/456/78901"
+        },
+        "address": {
+          "street": "Dorumer Straße 15",
+          "postalCode": "27612",
+          "city": "Loxstedt",
+          "country": "Germany"
+        }
+      },
+      "contact": {
+        "title": "Contact",
+        "labelPhone": "Phone:",
+        "phone": " 0176 36 30 42 38",
+        "labelEmail": "Email:",
+        "email": " info@evently.de",
+        "labelWebsite": "Website:",
+        "website": " www.evently.de"
+      },
+      "registration": {
+        "title": "Register entry",
+        "courtLabel": "Register court:",
+        "court": " [District Court]",
+        "numberLabel": "Register number:",
+        "number": " [HRB number]"
+      },
+      "tax": {
+        "title": "VAT ID",
+        "description": "Value added tax identification number according to §27 a Value Added Tax Act:",
+        "id": "[Your VAT ID]"
+      },
+      "disputeResolution": {
+        "title": "EU Dispute Resolution",
+        "description": "The European Commission provides a platform for online dispute resolution (OS):",
+        "email": "You can find our email address above in the legal notice.",
+        "link": "https://ec.europa.eu/consumers/odr/"
+      },
+      "consumerDisputeResolution": {
+        "title": "Consumer dispute resolution/Universal arbitration body",
+        "description": "We are not willing or obligated to participate in dispute resolution procedures before a consumer arbitration body."
+      },
+      "contentResponsibility": {
+        "title": "Liability for content",
+        "description": "As a service provider, we are responsible for our own content on these pages according to general laws in accordance with § 7 para. 1 TMG. According to §§ 8 to 10 TMG, however, we as a service provider are not obligated to monitor transmitted or stored third-party information or to research circumstances that indicate illegal activity.",
+        "description2": "Obligations to remove or block the use of information according to general laws remain unaffected. However, liability in this regard is only possible from the time of knowledge of a specific legal violation. Upon becoming aware of corresponding legal violations, we will remove this content immediately."
+      },
+      "links": {
+        "title": "Liability for links",
+        "description": "Our offer contains links to external websites of third parties, over whose content we have no influence. Therefore, we cannot assume any guarantee for this external content. The respective provider or operator of the pages is always responsible for the content of the linked pages. The linked pages were checked for possible legal violations at the time of linking. Illegal content was not recognizable at the time of linking.",
+        "description2": "However, permanent content control of the linked pages is not reasonable without concrete evidence of a legal violation. Upon becoming aware of legal violations, we will remove such links immediately."
+      },
+      "copyright": {
+        "title": "Copyright",
+        "description": "The content and works created by the site operators on these pages are subject to German copyright law. Reproduction, editing, distribution and any kind of exploitation outside the limits of copyright require the written consent of the respective author or creator. Downloads and copies of this page are only permitted for private, non-commercial use.",
+        "description2": "Insofar as the content on this page was not created by the operator, the copyrights of third parties are observed. In particular, third-party content is marked as such. Should you nevertheless become aware of a copyright infringement, we ask for a corresponding notice. Upon becoming aware of legal violations, we will remove such content immediately."
+      }
+    }
+  },
+  "galleryPage": {
+    "hero": {
+      "title": "Gallery",
+      "subtitle": "Get inspired by our event highlights"
+    }
+  },
+  "contactPage": {
+    "hero": {
+      "title": "Contact",
+      "subtitle": "We look forward to your message!"
+    },
+    "info": {
+      "title": "Contact Information",
+      "phoneLabel": "Phone",
+      "phone": "0176 36 30 42 38",
+      "emailLabel": "Email",
+      "email": "info@evently.de",
+      "locationLabel": "Location",
+      "location": "Germany",
+      "openingHoursLabel": "Business Hours",
+      "openingHoursWeekday": "Monday - Friday: 9:00 AM - 6:00 PM",
+      "openingHoursSaturday": "Saturday: 10:00 AM - 4:00 PM",
+      "openingHoursSunday": "Sunday: By appointment"
+    },
+    "form": {
+      "title": "Send us a message",
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone (optional)",
+        "subject": "Subject",
+        "message": "Your message",
+        "messagePlaceholder": "Describe your event, desired products, date, number of guests, etc."
+      },
+      "hint": {
+        "title": "Privacy Notice",
+        "description": " Fields marked with * are required. Your data will be treated confidentially and used only for processing your inquiry. For more information, see our",
+        "impressum": "Legal Notice"
+      },
+      "submit": "Send message",
+      "submitting": "Sending message...",
+      "success": "Thank you for your message. We will contact you shortly.",
+      "errors": {
+        "nameRequired": "Please enter your name.",
+        "emailRequired": "Please enter your email address.",
+        "emailInvalid": "Please enter a valid email address.",
+        "subjectRequired": "Please enter a subject.",
+        "messageRequired": "Please enter your message.",
+        "shortMessage": "Your message is too short. Please provide more details.",
+        "submitError": "An error occurred. Please try again later or contact us by phone."
+      }
+    }
+  },
+  "cateringPage": {
+    "hero": {
+      "title": "Catering",
+      "subtitle": "Discover our delicious offerings!"
+    },
+    "search": {
+      "textPlaceholder": "Search for treats and catering...",
+      "category": "Category",
+      "allCategories": "All Categories"
+    },
+    "sort": {
+      "label": "Sort by",
+      "name": "Name A-Z",
+      "priceLow": "Price ascending",
+      "priceHigh": "Price descending"
+    },
+    "loading": "Loading treats...",
+    "noProducts": "No treats found",
+    "noProductsDescription": "Try different search terms or filters."
+  },
+  "common": {
+    "errors": {
+      "networkError": "Network response was not ok",
+      "requestError": "Error sending request. Please try again."
+    },
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Try again",
+    "close": "Close",
+    "save": "Save",
+    "cancel": "Cancel",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "confirm": "Confirm"
+  }
+}
