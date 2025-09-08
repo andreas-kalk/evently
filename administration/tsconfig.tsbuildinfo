@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/theme.ts","./src/components/appshell.tsx","./src/components/galleryupload.tsx","./src/components/imageupload.tsx","./src/components/richtexteditor.tsx","./src/pages/productcategoriespage.tsx","./src/pages/producteditpage.tsx","./src/pages/productoverviewpage.tsx","./src/types/index.ts"],"version":"5.8.3"}
