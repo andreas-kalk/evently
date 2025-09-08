@@ -1,7 +1,5 @@
-import { createRoot } from 'react-dom/client'
-import App from './App.tsx'
-import './assets/fonts/local-fonts.css'
+import { createRoot } from 'react-dom/client';
+import App from './App.tsx';
+import './assets/fonts/local-fonts.css';
 
-createRoot(document.getElementById('root')!).render(
-  <App />
-)
+createRoot(document.getElementById('root')!).render(<App />);

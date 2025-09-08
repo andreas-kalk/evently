@@ -1,12 +1,7 @@
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import MailIcon from '@mui/icons-material/Mail';
 import PhoneIcon from '@mui/icons-material/Phone';
-import {
-  Box,
-  Container,
-  Typography,
-  useTheme
-} from '@mui/material';
+import { Box, Container, Typography, useTheme } from '@mui/material';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { FooterLink } from './LinkComponent';
@@ -41,7 +36,7 @@ export const Footer = () => {
 
   return (
     <Box
-      component="footer"
+      component='footer'
       sx={{
         backgroundColor: theme.palette.text.primary,
         color: 'white',
@@ -57,35 +52,45 @@ export const Footer = () => {
             gridTemplateColumns: {
               xs: '1fr',
               sm: 'repeat(2, 1fr)',
-              md: 'repeat(4, 1fr)'
+              md: 'repeat(4, 1fr)',
             },
             gap: { xs: 2, sm: 3 },
             mb: 3,
           }}
         >
           {/* Company Info */}
-          <ContentBlock
-            header={t('footer.company.header')}
-          >
+          <ContentBlock header={t('footer.company.header')}>
             <TextContent text={t('footer.company.description')} />
           </ContentBlock>
 
           {/* Contact Info */}
-          <ContentBlock
-            header={t('footer.contact.header')}
-          >
+          <ContentBlock header={t('footer.contact.header')}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
-              <PhoneIcon sx={{ color: theme.palette.secondary.main, fontSize: 16 }} />
-              <FooterLink key="phone" to="tel:+4917636304238" label={t('footer.contact.phone')} />
+              <PhoneIcon
+                sx={{ color: theme.palette.secondary.main, fontSize: 16 }}
+              />
+              <FooterLink
+                key='phone'
+                to='tel:+4917636304238'
+                label={t('footer.contact.phone')}
+              />
             </Box>
 
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
-              <MailIcon sx={{ color: theme.palette.secondary.main, fontSize: 16 }} />
-              <FooterLink key="email" to="mailto:info@event-ly.de" label={t('footer.contact.mail')} />
+              <MailIcon
+                sx={{ color: theme.palette.secondary.main, fontSize: 16 }}
+              />
+              <FooterLink
+                key='email'
+                to='mailto:info@event-ly.de'
+                label={t('footer.contact.mail')}
+              />
             </Box>
 
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
-              <LocationOnIcon sx={{ color: theme.palette.secondary.main, fontSize: 16 }} />
+              <LocationOnIcon
+                sx={{ color: theme.palette.secondary.main, fontSize: 16 }}
+              />
               <TextContent text={t('footer.contact.country')} />
             </Box>
           </ContentBlock>
@@ -93,7 +98,7 @@ export const Footer = () => {
           {/* Services */}
           <ContentBlock header={t('footer.services.header')}>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
-              {services.map((item) => (
+              {services.map(item => (
                 <FooterLink key={item.label} to={item.to} label={item.label} />
               ))}
             </Box>
@@ -102,7 +107,7 @@ export const Footer = () => {
           {/* Product Categories */}
           <ContentBlock header={t('footer.categories.header')}>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
-              {categories.map((item) => (
+              {categories.map(item => (
                 <FooterLink key={item.label} to={item.to} label={item.label} />
               ))}
             </Box>
@@ -120,12 +125,20 @@ export const Footer = () => {
           }}
         >
           {t('footer.copyright')}
-          <FooterLink key="kontakt" to="/contact" label={t('footer.navigation.contact')} />
+          <FooterLink
+            key='kontakt'
+            to='/contact'
+            label={t('footer.navigation.contact')}
+          />
           {' | '}
-          <FooterLink key="impressum" to="/impressum" label={t('footer.navigation.impressum')} />
+          <FooterLink
+            key='impressum'
+            to='/impressum'
+            label={t('footer.navigation.impressum')}
+          />
         </Box>
-      </Container >
-    </Box >
+      </Container>
+    </Box>
   );
 };
 
@@ -134,15 +147,20 @@ export const Footer = () => {
  * @param param0 - Props containing the header and children to display.
  * @returns JSX.Element
  */
-const ContentBlock = ({ header, children }: { header: string, children?: React.ReactNode }) => {
-
+const ContentBlock = ({
+  header,
+  children,
+}: {
+  header: string;
+  children?: React.ReactNode;
+}) => {
   const theme = useTheme();
 
   return (
     <Box>
       <Typography
-        variant="h6"
-        component="h3"
+        variant='h6'
+        component='h3'
         sx={{
           color: theme.palette.primary.main,
           mb: 2,
@@ -153,8 +171,8 @@ const ContentBlock = ({ header, children }: { header: string, children?: React.R
       </Typography>
       {children}
     </Box>
-  )
-}
+  );
+};
 
 /**
  * TextContent component for displaying text content in the footer.
@@ -162,10 +180,9 @@ const ContentBlock = ({ header, children }: { header: string, children?: React.R
  * @returns JSX.Element
  */
 const TextContent = ({ text }: { text: string }) => {
-
   return (
     <Typography
-      variant="body2"
+      variant='body2'
       sx={{
         color: '#b9b8b8ff',
         lineHeight: 1.6,
@@ -174,5 +191,5 @@ const TextContent = ({ text }: { text: string }) => {
     >
       {text}
     </Typography>
-  )
-}
+  );
+};

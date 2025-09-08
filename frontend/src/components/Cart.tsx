@@ -10,7 +10,7 @@ import {
   Drawer,
   IconButton,
   Typography,
-  useTheme
+  useTheme,
 } from '@mui/material';
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -29,7 +29,7 @@ export const Cart: React.FC<CartProps> = ({ isOpen, onClose }) => {
 
   return (
     <Drawer
-      anchor="right"
+      anchor='right'
       open={isOpen}
       onClose={onClose}
       slotProps={{
@@ -38,8 +38,8 @@ export const Cart: React.FC<CartProps> = ({ isOpen, onClose }) => {
             width: { xs: '100%', sm: 500 },
             display: 'flex',
             flexDirection: 'column',
-          }
-        }
+          },
+        },
       }}
     >
       {/* Header */}
@@ -54,7 +54,7 @@ export const Cart: React.FC<CartProps> = ({ isOpen, onClose }) => {
         }}
       >
         <Typography
-          variant="h6"
+          variant='h6'
           sx={{
             display: 'flex',
             alignItems: 'center',
@@ -71,7 +71,7 @@ export const Cart: React.FC<CartProps> = ({ isOpen, onClose }) => {
             '&:hover': {
               backgroundColor: theme.palette.primary.main,
               color: 'white',
-            }
+            },
           }}
         >
           <CloseIcon />
@@ -98,10 +98,10 @@ export const Cart: React.FC<CartProps> = ({ isOpen, onClose }) => {
             }}
           >
             <ShoppingCartIcon sx={{ fontSize: 48, color: '#ccc', mb: 2 }} />
-            <Typography variant="h6" sx={{ mb: 1 }}>
+            <Typography variant='h6' sx={{ mb: 1 }}>
               Ihr Warenkorb ist leer
             </Typography>
-            <Typography variant="body2">
+            <Typography variant='body2'>
               Fügen Sie Produkte hinzu, um eine Anfrage zu erstellen.
             </Typography>
           </Box>
@@ -113,7 +113,7 @@ export const Cart: React.FC<CartProps> = ({ isOpen, onClose }) => {
                 <Card key={item.id} sx={{ p: 2 }}>
                   <Box sx={{ display: 'flex', gap: 2 }}>
                     <Box
-                      component="img"
+                      component='img'
                       loading='lazy'
                       src={`${apiUrl}/products/media/${item.product.imageName}`}
                       alt={item.product.name}
@@ -128,30 +128,64 @@ export const Cart: React.FC<CartProps> = ({ isOpen, onClose }) => {
                       }}
                     />
                     <Box sx={{ flex: 1 }}>
-                      <Typography variant="h6" sx={{ mb: 0.5 }} dangerouslySetInnerHTML={{ __html: item.product.name }} />
                       <Typography
-                        variant="body2"
+                        variant='h6'
+                        sx={{ mb: 0.5 }}
+                        dangerouslySetInnerHTML={{ __html: item.product.name }}
+                      />
+                      <Typography
+                        variant='body2'
                         sx={{
                           color: theme.palette.secondary.main,
                           fontWeight: 'bold',
                           mb: 0.5,
                         }}
                       >
-                        {item.product.prices.filter(p => p.defaultPrice).map(p => p.price).reduce((acc, price) => acc + price, 0)}€ {item.product.prices.filter(p => p.defaultPrice).map(p => p.priceType.label)}
+                        {item.product.prices
+                          .filter(p => p.defaultPrice)
+                          .map(p => p.price)
+                          .reduce((acc, price) => acc + price, 0)}
+                        €{' '}
+                        {item.product.prices
+                          .filter(p => p.defaultPrice)
+                          .map(p => p.priceType.label)}
                         {item.selectedOptions.length > 0 && (
                           <Typography
-                            component="span"
-                            variant="body2"
-                            sx={{ fontSize: '0.9rem', color: theme.palette.text.secondary, ml: 1 }}
+                            component='span'
+                            variant='body2'
+                            sx={{
+                              fontSize: '0.9rem',
+                              color: theme.palette.text.secondary,
+                              ml: 1,
+                            }}
                           >
-                            + {item.selectedOptions.reduce((sum, opt) => sum + opt.prices.filter(p => p.defaultPrice).map(p => p.price).reduce((acc, price) => acc + price, 0), 0)}€ Optionen
+                            +{' '}
+                            {item.selectedOptions.reduce(
+                              (sum, opt) =>
+                                sum +
+                                opt.prices
+                                  .filter(p => p.defaultPrice)
+                                  .map(p => p.price)
+                                  .reduce((acc, price) => acc + price, 0),
+                              0
+                            )}
+                            € Optionen
                           </Typography>
                         )}
                       </Typography>
 
                       {item.selectedOptions.length > 0 && (
-                        <Box sx={{ mt: 1, fontSize: '0.8rem', color: theme.palette.text.secondary }}>
-                          <Typography variant="body2" sx={{ fontWeight: 'bold', mb: 0.5 }}>
+                        <Box
+                          sx={{
+                            mt: 1,
+                            fontSize: '0.8rem',
+                            color: theme.palette.text.secondary,
+                          }}
+                        >
+                          <Typography
+                            variant='body2'
+                            sx={{ fontWeight: 'bold', mb: 0.5 }}
+                          >
                             Gewählte Optionen:
                           </Typography>
                           {item.selectedOptions.map(option => (
@@ -164,17 +198,35 @@ export const Cart: React.FC<CartProps> = ({ isOpen, onClose }) => {
                                 mb: 0.25,
                               }}
                             >
-                              <Typography variant="body2">{option.name}</Typography>
-                              <Typography variant="body2">+{option.prices.filter(p => p.defaultPrice).map(p => p.price).reduce((acc, price) => acc + price, 0)}€</Typography>
+                              <Typography variant='body2'>
+                                {option.name}
+                              </Typography>
+                              <Typography variant='body2'>
+                                +
+                                {option.prices
+                                  .filter(p => p.defaultPrice)
+                                  .map(p => p.price)
+                                  .reduce((acc, price) => acc + price, 0)}
+                                €
+                              </Typography>
                             </Box>
                           ))}
                         </Box>
                       )}
 
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mt: 1 }}>
+                      <Box
+                        sx={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 1,
+                          mt: 1,
+                        }}
+                      >
                         <IconButton
-                          size="small"
-                          onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                          size='small'
+                          onClick={() =>
+                            updateQuantity(item.id, item.quantity - 1)
+                          }
                           disabled={item.quantity <= 1}
                           sx={{
                             backgroundColor: theme.palette.grey[100],
@@ -188,10 +240,10 @@ export const Cart: React.FC<CartProps> = ({ isOpen, onClose }) => {
                             },
                           }}
                         >
-                          <RemoveIcon fontSize="small" />
+                          <RemoveIcon fontSize='small' />
                         </IconButton>
                         <Typography
-                          variant="body2"
+                          variant='body2'
                           sx={{
                             minWidth: 30,
                             textAlign: 'center',
@@ -201,8 +253,10 @@ export const Cart: React.FC<CartProps> = ({ isOpen, onClose }) => {
                           {item.quantity}
                         </Typography>
                         <IconButton
-                          size="small"
-                          onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                          size='small'
+                          onClick={() =>
+                            updateQuantity(item.id, item.quantity + 1)
+                          }
                           sx={{
                             backgroundColor: theme.palette.grey[100],
                             border: `1px solid ${theme.palette.divider}`,
@@ -212,7 +266,7 @@ export const Cart: React.FC<CartProps> = ({ isOpen, onClose }) => {
                             },
                           }}
                         >
-                          <AddIcon fontSize="small" />
+                          <AddIcon fontSize='small' />
                         </IconButton>
                       </Box>
                     </Box>
@@ -235,7 +289,7 @@ export const Cart: React.FC<CartProps> = ({ isOpen, onClose }) => {
             {/* Submit Section */}
             <Box sx={{ mt: 'auto' }}>
               <Typography
-                variant="body1"
+                variant='body1'
                 sx={{
                   textAlign: 'center',
                   mb: 2,
@@ -247,11 +301,11 @@ export const Cart: React.FC<CartProps> = ({ isOpen, onClose }) => {
               </Typography>
               <Button
                 component={Link}
-                to="/cart"
+                to='/cart'
                 onClick={() => onClose()}
-                variant="contained"
+                variant='contained'
                 fullWidth
-                size="large"
+                size='large'
                 startIcon={<ShoppingCartIcon />}
                 sx={{
                   fontSize: '1.1rem',

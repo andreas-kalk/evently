@@ -8,11 +8,11 @@ import en from './locales/en.json';
 
 const resources = {
   de: {
-    translation: de
+    translation: de,
   },
   en: {
-    translation: en
-  }
+    translation: en,
+  },
 } as const;
 
 i18n

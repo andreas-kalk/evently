@@ -20,22 +20,36 @@ const AppContent = () => {
   const { isCartOpen, setCartOpen } = useCart();
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div
+      style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}
+    >
       <Header />
       <main style={{ flex: 1 }}>
         <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/products" element={<ProductsPage />} />
-          <Route path="/products/eventmoebel" element={<ProductsPage filter='Eventmöbel' />} />
-          <Route path="/products/lichttechnik" element={<ProductsPage filter='Lichttechnik' />} />
-          <Route path="/products/tontechnik" element={<ProductsPage filter='Tontechnik' />} />
-          <Route path="/products/gastronomie" element={<ProductsPage filter='Gastronomie' />} />
-          <Route path="/catering" element={<CateringPage />} />
-          <Route path="/gallery" element={<GalleryPage />} />
-          <Route path="/cart" element={<CartPage />} />
-          <Route path="/products/:id" element={<ProductDetailPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/impressum" element={<ImpressumPage />} />
+          <Route path='/' element={<LandingPage />} />
+          <Route path='/products' element={<ProductsPage />} />
+          <Route
+            path='/products/eventmoebel'
+            element={<ProductsPage filter='Eventmöbel' />}
+          />
+          <Route
+            path='/products/lichttechnik'
+            element={<ProductsPage filter='Lichttechnik' />}
+          />
+          <Route
+            path='/products/tontechnik'
+            element={<ProductsPage filter='Tontechnik' />}
+          />
+          <Route
+            path='/products/gastronomie'
+            element={<ProductsPage filter='Gastronomie' />}
+          />
+          <Route path='/catering' element={<CateringPage />} />
+          <Route path='/gallery' element={<GalleryPage />} />
+          <Route path='/cart' element={<CartPage />} />
+          <Route path='/products/:id' element={<ProductDetailPage />} />
+          <Route path='/contact' element={<ContactPage />} />
+          <Route path='/impressum' element={<ImpressumPage />} />
         </Routes>
       </main>
       <Footer />
@@ -55,6 +69,6 @@ const App = () => {
       </CartProvider>
     </ThemeProvider>
   );
-}
+};
 
 export default App;

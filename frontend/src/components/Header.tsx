@@ -49,7 +49,7 @@ export const Header: React.FC = () => {
   return (
     <>
       <AppBar
-        position="sticky"
+        position='sticky'
         sx={{
           backgroundColor: 'white',
           boxShadow: '0 2px 10px rgba(0, 0, 0, 0.1)',
@@ -66,8 +66,8 @@ export const Header: React.FC = () => {
           {/* Logo */}
           <Typography
             component={Link}
-            to="/"
-            variant="h5"
+            to='/'
+            variant='h5'
             sx={{
               display: 'flex',
               alignItems: 'center',
@@ -79,13 +79,13 @@ export const Header: React.FC = () => {
             }}
           >
             <img
-              src="/logo.png"
-              alt="event-ly Logo"
+              src='/logo.png'
+              alt='event-ly Logo'
               loading='lazy'
               style={{
                 height: 120,
                 width: 'auto',
-                marginRight: 4
+                marginRight: 4,
               }}
             />
             {/* event-ly */}
@@ -94,13 +94,13 @@ export const Header: React.FC = () => {
           {/* Desktop Navigation */}
           {!isMobile && (
             <Box
-              component="nav"
+              component='nav'
               sx={{
                 display: 'flex',
                 gap: 2,
               }}
             >
-              {navigationItems.map((navItem) => (
+              {navigationItems.map(navItem => (
                 <Button
                   key={navItem.label}
                   component={Link}
@@ -137,14 +137,14 @@ export const Header: React.FC = () => {
             }}
           >
             <CartButton />
-            <LanguageSwitcher size="small" />
+            <LanguageSwitcher size='small' />
 
             {/* Mobile Menu Button */}
             {isMobile && (
               <IconButton
-                edge="start"
-                color="inherit"
-                aria-label="menu"
+                edge='start'
+                color='inherit'
+                aria-label='menu'
                 onClick={handleMobileMenuToggle}
                 sx={{
                   color: theme.palette.text.primary,
@@ -162,7 +162,7 @@ export const Header: React.FC = () => {
 
       {/* Mobile Navigation Drawer */}
       <Drawer
-        anchor="right"
+        anchor='right'
         open={mobileMenuOpen}
         onClose={handleMobileMenuClose}
         sx={{
@@ -183,7 +183,10 @@ export const Header: React.FC = () => {
               mb: 2,
             }}
           >
-            <Typography variant="h6" sx={{ fontWeight: 'bold', color: theme.palette.secondary.main }}>
+            <Typography
+              variant='h6'
+              sx={{ fontWeight: 'bold', color: theme.palette.secondary.main }}
+            >
               Navigation
             </Typography>
             <IconButton onClick={handleMobileMenuClose}>
@@ -195,7 +198,7 @@ export const Header: React.FC = () => {
 
           {/* Navigation Items */}
           <List sx={{ p: 0 }}>
-            {navigationItems.map((navItem) => (
+            {navigationItems.map(navItem => (
               <ListItem key={navItem.label} sx={{ p: 0 }}>
                 <ListItemButton
                   component={Link}
@@ -218,7 +221,8 @@ export const Header: React.FC = () => {
                     primary={navItem.label}
                     sx={{
                       '& .MuiListItemText-primary': {
-                        fontWeight: location.pathname === navItem.to ? 600 : 500,
+                        fontWeight:
+                          location.pathname === navItem.to ? 600 : 500,
                       },
                     }}
                   />

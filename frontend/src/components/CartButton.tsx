@@ -31,7 +31,7 @@ export const CartButton: React.FC = () => {
     >
       <Badge
         badgeContent={itemCount > 99 ? '99+' : itemCount}
-        color="primary"
+        color='primary'
         sx={{
           '& .MuiBadge-badge': {
             backgroundColor: theme.palette.primary.main,

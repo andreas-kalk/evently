@@ -26,101 +26,112 @@ import weddingReception from './gallery/wedding-reception.jpg';
 import weddingTentSetup from './gallery/wedding-tent-setup.jpg';
 
 // Hero Image Mapping
-export const getHeroImage = (page: 'landing' | 'products' | 'catering' | 'gallery' | 'cart' | 'contact' | 'impressum'): string => {
-    const imageMap = {
-        landing: heroEventPlanning,
-        products: heroEquipment,
-        catering: heroCatering,
-        gallery: heroGallery,
-        cart: heroCart,
-        contact: heroContact,
-        impressum: heroImpressum
-    };
+export const getHeroImage = (
+  page:
+    | 'landing'
+    | 'products'
+    | 'catering'
+    | 'gallery'
+    | 'cart'
+    | 'contact'
+    | 'impressum'
+): string => {
+  const imageMap = {
+    landing: heroEventPlanning,
+    products: heroEquipment,
+    catering: heroCatering,
+    gallery: heroGallery,
+    cart: heroCart,
+    contact: heroContact,
+    impressum: heroImpressum,
+  };
 
-    return imageMap[page];
+  return imageMap[page];
 };
 
 // Fallback Image Mapping
 export const getFallbackImage = (type: 'product' | 'noImage'): string => {
-    const imageMap = {
-        product: productPlaceholder,
-        noImage: noImageAvailable,
-    };
+  const imageMap = {
+    product: productPlaceholder,
+    noImage: noImageAvailable,
+  };
 
-    return imageMap[type];
+  return imageMap[type];
 };
 
 // Gallery Image Mapping mit Metadaten
 export const getGalleryImages = () => [
-    {
-        id: 1,
-        src: weddingTentSetup,
-        title: 'Große Hochzeitsfeier',
-        category: 'Hochzeiten',
-        description: 'Festzelt für 150 Gäste mit kompletter Ausstattung',
-    },
-    {
-        id: 2,
-        src: weddingReception,
-        title: 'Elegante Hochzeitsfeier',
-        category: 'Hochzeiten',
-        description: 'Romantische Dekoration für den schönsten Tag',
-    },
-    {
-        id: 3,
-        src: corporateEvent,
-        title: 'Firmenveranstaltung',
-        category: 'Corporate Events',
-        description: 'Professionelle Ausstattung für Business-Events',
-    },
-    {
-        id: 4,
-        src: businessMeeting,
-        title: 'Geschäftstreffen',
-        category: 'Corporate Events',
-        description: 'Moderne Technik für erfolgreiche Meetings',
-    },
-    {
-        id: 5,
-        src: birthdayParty,
-        title: 'Geburtstagsfeier',
-        category: 'Geburtstage',
-        description: 'Bunte Dekoration für unvergessliche Momente',
-    },
-    {
-        id: 6,
-        src: partyDecoration,
-        title: 'Party-Dekoration',
-        category: 'Geburtstage',
-        description: 'Kreative Dekorationslösungen für jede Feier',
-    },
-    {
-        id: 7,
-        src: soundEquipment,
-        title: 'Tontechnik-Setup',
-        category: 'Technik',
-        description: 'Professionelle Beschallung für jede Eventgröße',
-    },
-    {
-        id: 8,
-        src: lightingSetup,
-        title: 'Beleuchtung',
-        category: 'Technik',
-        description: 'Stimmungsvolle Lichttechnik für Ihre Veranstaltung',
-    },
-    {
-        id: 9,
-        src: cateringBuffet,
-        title: 'Catering-Buffet',
-        category: 'Catering',
-        description: 'Köstliche Speisen für Ihre Gäste',
-    },
+  {
+    id: 1,
+    src: weddingTentSetup,
+    title: 'Große Hochzeitsfeier',
+    category: 'Hochzeiten',
+    description: 'Festzelt für 150 Gäste mit kompletter Ausstattung',
+  },
+  {
+    id: 2,
+    src: weddingReception,
+    title: 'Elegante Hochzeitsfeier',
+    category: 'Hochzeiten',
+    description: 'Romantische Dekoration für den schönsten Tag',
+  },
+  {
+    id: 3,
+    src: corporateEvent,
+    title: 'Firmenveranstaltung',
+    category: 'Corporate Events',
+    description: 'Professionelle Ausstattung für Business-Events',
+  },
+  {
+    id: 4,
+    src: businessMeeting,
+    title: 'Geschäftstreffen',
+    category: 'Corporate Events',
+    description: 'Moderne Technik für erfolgreiche Meetings',
+  },
+  {
+    id: 5,
+    src: birthdayParty,
+    title: 'Geburtstagsfeier',
+    category: 'Geburtstage',
+    description: 'Bunte Dekoration für unvergessliche Momente',
+  },
+  {
+    id: 6,
+    src: partyDecoration,
+    title: 'Party-Dekoration',
+    category: 'Geburtstage',
+    description: 'Kreative Dekorationslösungen für jede Feier',
+  },
+  {
+    id: 7,
+    src: soundEquipment,
+    title: 'Tontechnik-Setup',
+    category: 'Technik',
+    description: 'Professionelle Beschallung für jede Eventgröße',
+  },
+  {
+    id: 8,
+    src: lightingSetup,
+    title: 'Beleuchtung',
+    category: 'Technik',
+    description: 'Stimmungsvolle Lichttechnik für Ihre Veranstaltung',
+  },
+  {
+    id: 9,
+    src: cateringBuffet,
+    title: 'Catering-Buffet',
+    category: 'Catering',
+    description: 'Köstliche Speisen für Ihre Gäste',
+  },
 ];
 
 // Image Metadata Helper
 export const getImageMetadata = (imagePath: string) => {
-    return (IMAGE_METADATA as Record<string, any>)[imagePath] || {
-        alt: 'Event-ly Eventausstattung',
-        title: 'Event-ly',
-    };
+  return (
+    (IMAGE_METADATA as Record<string, any>)[imagePath] || {
+      alt: 'Event-ly Eventausstattung',
+      title: 'Event-ly',
+    }
+  );
 };
