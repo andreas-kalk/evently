@@ -49,9 +49,9 @@ public class ArbitraryProvider {
                 .as(ApiProtocol.PriceTypeDTO::new);
     }
 
-    public static Arbitrary<ApiProtocol.ProductCategoryDTO> categoryDTO() {
-        return Combinators.combine(id(), text(50))
-                .as(ApiProtocol.ProductCategoryDTO::new);
+    public static Arbitrary<ApiProtocol.CategoryDTO> categoryDTO() {
+        return Combinators.combine(id(), text(50), text(200))
+                .as(ApiProtocol.CategoryDTO::new);
     }
 
     public static Arbitrary<ApiProtocol.ProductImageDTO> imageDTO() {

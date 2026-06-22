@@ -109,7 +109,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
             const result = await response.json();
 
             // Assuming the API returns { imageName: string }
-            const imageName = result.imageName || result.fileName || result.name;
+            const imageName = result.filename;
 
             if (imageName) {
                 onChange(imageName);

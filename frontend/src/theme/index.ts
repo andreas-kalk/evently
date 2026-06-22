@@ -1,12 +1,9 @@
 // Zentraler Export für das Theme-System
 export {
   BREAKPOINTS,
-  COLORS,
-  FONT_SIZES,
-  FONTS,
-  SPACING,
+  COLORS, FONTS, FONT_SIZES, SPACING,
   theme,
-  themeHelpers,
+  themeHelpers
 } from './theme';
 export {
   commonSx,
@@ -14,8 +11,11 @@ export {
   gradients,
   responsive,
   shadows,
-  default as themeUtils,
+  default as themeUtils
 } from './themeUtils';
+
+// evently Styleguide Theme
+export { eventlyTheme } from './eventlyTheme';
 
 // Re-export für Backward-Kompatibilität
 // export { theme as default } from './theme';

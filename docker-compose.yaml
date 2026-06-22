@@ -1,0 +1,175 @@
+services:
+  traefik:
+    image: traefik:v3.5.1
+    container_name: evently-traefik
+    networks:
+      - evently_network
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.network=evently_network"
+      - "--providers.file.directory=/etc/traefik"
+      - "--entrypoints.web.address=:80"
+      - "--entrypoints.websecure.address=:443"
+      - "--entrypoints.websecure.http3=true"
+      - "--entrypoints.websecure.http.tls=true"
+    ports:
+      - "80:80"
+      - "8080:8080"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /etc/ssl/event-ly:/etc/ssl/event-ly:ro
+      - /etc/traefik:/etc/traefik:ro
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    hostname: sqlserver
+    restart: always
+    networks:
+      - evently_network
+    container_name: sqlserver
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+      - ./sqlserver:/mnt/sqlserver
+    environment:
+      TZ: Europe/Berlin
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: ${SQLSERVER_SA_PASSWORD}
+      SQLCMDUSER: sa
+      SQLCMDPASSWORD: ${SQLSERVER_SA_PASSWORD}
+      SQLCMDSERVER: sqlserver
+    healthcheck:
+      test: [ "CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"${SQLSERVER_SA_PASSWORD}\" -C -Q \"SELECT 1\" || exit 1" ]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  sqlserver-init:
+    image: mcr.microsoft.com/mssql-tools
+    networks:
+      - evently_network
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    volumes:
+      - ./sqlserver:/scripts
+    environment:
+      SA_PASSWORD: ${SQLSERVER_SA_PASSWORD}
+    command: >
+      /bin/bash -c "
+        echo 'Waiting for SQL Server to be ready...' &&
+        /opt/mssql-tools/bin/sqlcmd -S sqlserver -U SA -P '${SQLSERVER_SA_PASSWORD}' -Q 'SELECT 1' &&
+        echo 'Running initialization script...' &&
+        /opt/mssql-tools/bin/sqlcmd -S sqlserver -U SA -P '${SQLSERVER_SA_PASSWORD}' -i /scripts/create-db.sql &&
+        echo 'Database initialization completed!'
+      "
+    restart: "no"
+
+  backend:
+    build: ./backend
+    hostname: backend
+    container_name: backend
+    restart: always
+    networks:
+      - evently_network
+    volumes:
+      - ./media:/docker/media
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:sqlserver://sqlserver:1433;databaseName=evently;encrypt=false
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_MAIL_HOST: ${MAIL_HOST}
+      SPRING_MAIL_PORT: ${MAIL_PORT}
+      SPRING_MAIL_USERNAME: ${MAIL_USERNAME}
+      SPRING_MAIL_PASSWORD: ${MAIL_PASSWORD}
+      API_USER: ${API_USER}
+      API_PASSWORD: ${API_PASSWORD}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS}
+      MAIL_FROM_PHONE: ${MAIL_FROM_PHONE}
+      MAIL_FROM_WEBSITE: ${MAIL_FROM_WEBSITE}
+      MAIL_FROM_LOGO_URL:  ${MAIL_FROM_LOGO_URL}
+      MAIL_NOTIFICATION_TO: ${MAIL_NOTIFICATION_TO}
+      IMAGE_STORAGE_PATH: /docker/media
+      TZ: Europe/Berlin
+    expose:
+      - "8080"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.services.backend.loadbalancer.server.port=8080"
+      - "traefik.http.routers.backend.rule=Host(`api.event-ly.de`)"
+      - "traefik.http.routers.backend.entrypoints=web,websecure"
+      - "traefik.http.routers.backend.tls=true"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      sqlserver-init:
+        condition: service_completed_successfully
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    restart: always
+    networks:
+      - evently_network
+    expose:
+      - "80"
+    volumes:
+      - /etc/ssl/event-ly:/etc/nginx/certs:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
+      - "traefik.http.services.frontend.loadbalancer.server.port=80"
+
+      # HTTP-Router
+      - "traefik.http.routers.frontend-http.rule=Host(`event-ly.de`) || Host(`www.event-ly.de`)"
+      - "traefik.http.routers.frontend-http.entrypoints=web"
+      - "traefik.http.routers.frontend-http.middlewares=redirect-to-https"
+
+      # HTTPS-Router
+      - "traefik.http.routers.frontend.rule=Host(`event-ly.de`) || Host(`www.event-ly.de`)"
+      - "traefik.http.routers.frontend.entrypoints=websecure"
+      - "traefik.http.routers.frontend.tls=true"
+    depends_on:
+      backend:
+        condition: service_started
+
+  admin:
+    build: ./administration
+    container_name: admin
+    restart: always
+    networks:
+      - evently_network
+    expose:
+      - "80"
+    volumes:
+      - /etc/ssl/event-ly:/etc/nginx/certs:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
+      - "traefik.http.services.frontend.loadbalancer.server.port=80"
+
+      # HTTP-Router
+      - "traefik.http.routers.frontend-http.rule=Host(`admin.event-ly.de`,`www.admin.event-ly.de`)"
+      - "traefik.http.routers.frontend-http.entrypoints=web"
+      - "traefik.http.routers.frontend-http.middlewares=redirect-to-https"
+
+      # HTTPS-Router
+      - "traefik.http.routers.frontend.rule=Host(`admin.event-ly.de`,`www.admin.event-ly.de`)"
+      - "traefik.http.routers.frontend.entrypoints=websecure"
+      - "traefik.http.routers.frontend.tls=true"
+    depends_on:
+      backend:
+        condition: service_started
+
+volumes:
+  sqlserver_data:
+
+networks:
+  evently_network:
+    driver: bridge

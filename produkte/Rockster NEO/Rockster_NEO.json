@@ -1,0 +1,92 @@
+{
+  "name": "Teufel ROCKSTER NEO",
+  "shortText": "Kompakt. Laut. Präzise.",
+  "longText": "",
+  "description": "<h3>ROCKSTER NEO mieten – Der mobile Party-Profi</h3><p>Der ROCKSTER NEO bringt Club-Sound überall hin – ob Gartenparty, Präsentation oder spontanes Konzert.</p><p>Miete den kompakten Bluetooth-Speaker mit koaxialem Lautsprechersystem und bis zu 36 Stunden Akkulaufzeit.</p><div style='margin:2rem 0'>Highlights:<ul><li>130 dB Schalldruck – extrem laut, verzerrungsfrei</li><li>Koaxial-Treiber mit 300-mm-Tieftöner & Waveguide-Hochtöner</li><li>Bluetooth AAC, Google Fast Pair, Multipoint</li><li>Bis zu 36 Std. Laufzeit (56 Std. im Eco-Modus)</li><li>2 XLR-Kombo-Eingänge für Mikrofon, Instrumente, Line-In</li><li>Party Link: kabellos bis zu 100 Geräte verbinden</li><li>IP44: Spritzwasser- & Staubschutz, USB-C-Powerbank</li><li>35-mm-Stativflansch, stapelbar & flexibel aufstellbar</li></ul></div><p>Ideal für DJs, Musiker, Moderationen oder einfach nur gute Stimmung – drinnen wie draußen.</p>",
+  "available": true,
+  "category": {
+    "id": "0bf33b0d-176a-46c4-b10b-1c9cb12bc557",
+    "name": "Tontechnik"
+  },
+  "prices": [
+    {
+      "price": "40",
+      "defaultPrice": true,
+      "priceType": {
+        "id": "5affe9b4-7aae-4447-8f79-046035771728",
+        "name": "Tagespreis",
+        "label": "/ Tag"
+      }
+    },
+    {
+      "price": "60",
+      "priceType": {
+        "id": "f9822a94-be08-472b-9ce2-bf11043366ec",
+        "name": "Wochenendpreis",
+        "label": "(Fr. - So.)"
+      }
+    }
+  ],
+  "options": [],
+  "notes": [
+    {
+      "type": "GENERAL",
+      "title": "Koaxialer Sound",
+      "note": "Punktschallquelle für präzise Wiedergabe & breiten Klangbereich.",
+      "index": 0
+    },
+    {
+      "type": "GENERAL",
+      "title": "Lange Laufzeit",
+      "note": "Bis zu 36 Stunden Musikgenuss – ideal für lange Events.",
+      "index": 1
+    },
+    {
+      "type": "GENERAL",
+      "title": "Flexibel & robust",
+      "note": "Spritzwassergeschützt, stapelbar & mit Powerbank-Funktion.",
+      "index": 2
+    },
+    {
+      "type": "HINT",
+      "note": "Kurze Einweisung bei Abholung inklusive.",
+      "index": 0
+    },
+    {
+      "type": "HINT",
+      "note": "Bitte Personalausweis zur Identifikation mitbringen.",
+      "index": 1
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Abholung nach Absprache möglich.",
+      "index": 0
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Lieferung im Umkreis gegen Aufpreis verfügbar.",
+      "index": 1
+    },
+    {
+      "type": "SECURITY",
+      "note": "Bei Abholung ist eine Kaution von 100 € in bar zu hinterlegen.",
+      "index": 0
+    },
+    {
+      "type": "SECURITY",
+      "note": "Rückgabe bei einwandfreiem Zustand – Kaution wird vollständig zurückerstattet.",
+      "index": 1
+    }
+  ],
+  "imageName": "2d949f80-a113-44c9-815a-670066dc89b4.webp",
+  "galleryImages": [
+    {
+      "imageName": "d24b4357-f81e-48f1-ac1c-15e356bcb9d6.webp",
+      "position": 0
+    },
+    {
+      "imageName": "9d502d25-7e5b-42bc-b9d9-392029a50f7e.webp",
+      "position": 1
+    }
+  ]
+}

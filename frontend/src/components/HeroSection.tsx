@@ -1,5 +1,6 @@
 import { Box, Button, Container, Typography } from '@mui/material';
 import { Link } from 'react-router-dom';
+import { eventlyTheme } from '../theme';
 
 interface HeroSectionProps {
   imageUrl: string;
@@ -13,6 +14,7 @@ interface HeroSectionProps {
 
 /**
  * HeroSection component for displaying a hero section with an image, title, subtitle, and action button.
+ * Uses evently Styleguide: Pink-Orange-Verlauf background with white text
  * @param param0 - Props containing the hero section information.
  * @returns JSX.Element
  */
@@ -41,7 +43,7 @@ const HeroSection = ({
           right: 0,
           bottom: 0,
           background:
-            'linear-gradient(135deg, rgba(230, 126, 34, 0.8) 0%, rgba(193, 24, 92, 0.7) 100%)',
+            'linear-gradient(135deg, rgba(193, 24, 92, 0.7) 0%, rgba(230, 126, 34, 0.8) 100%)',
           zIndex: 1,
         },
       }}
@@ -51,10 +53,10 @@ const HeroSection = ({
           variant='h1'
           component='h1'
           sx={{
-            color: 'white',
+            ...eventlyTheme.combinations.heroSection.title, // evently Hero Title Style
+            fontFamily: '"Poppins", sans-serif',
             mb: 3,
             fontSize: { xs: '2rem', sm: '2.5rem', md: '3.5rem' },
-            fontWeight: 'bold',
             lineHeight: 1.2,
           }}
         >
@@ -65,7 +67,8 @@ const HeroSection = ({
           <Typography
             variant='h2'
             sx={{
-              color: '#000',
+              ...eventlyTheme.combinations.heroSection.subtitle, // evently Hero Subtitle Style
+              fontFamily: '"Poppins", sans-serif',
               opacity: 0.95,
               mb: 4,
               maxWidth: 600,
@@ -83,14 +86,11 @@ const HeroSection = ({
             to={action.link}
             size='large'
             sx={{
+              ...eventlyTheme.buttons.callToAction, // evently Call-to-Action Button
+              fontFamily: '"Poppins", sans-serif',
               fontSize: { xs: '1rem', sm: '1.2rem' },
               py: { xs: 1, sm: 1.5 },
               px: { xs: 2, sm: 3 },
-              backgroundColor: 'white',
-              color: '#FFF',
-              '&:hover': {
-                backgroundColor: 'rgba(255, 255, 255, 0.9)',
-              },
             }}
           >
             {action.label}

@@ -1,0 +1,152 @@
+{
+  "name": "Stehtisch",
+  "description": "Stabiler Stehtisch für Events, Messen und Gastronomie. Die Tischplatte besteht aus robustem Kunststoff, das Gestell aus pulverbeschichtetem Stahl. Ideal kombinierbar mit Stehtischhussen.<br><strong>Maße:</strong> Ø 70 cm, Höhe 110 cm<br><strong>Farbe:</strong> Weiß<br><strong>Eigenschaften:</strong> klappbar, wetterfest, leicht zu transportieren",
+  "available": true,
+  "category": {
+    "id": "ea2dda8e-786b-4182-b6b3-15d14fb50c56",
+    "name": "Eventmöbel"
+  },
+  "prices": [
+    {
+      "price": 8.00,
+      "defaultPrice": true,
+      "priceType": {
+        "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+        "name": "Stückpreis",
+        "label": "/ Stk."
+      }
+    }
+  ],
+  "options": [
+    {
+      "name": "Stehtischhusse - weiß",
+      "description": "Elegante, passgenaue Husse aus blickdichtem Stretchstoff in zeitlosem Weiß.",
+      "required": false,
+      "prices": [
+        {
+          "price": 4.0,
+          "priceType": {
+            "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+            "name": "Stückpreis",
+            "label": "/ Stk."
+          },
+          "defaultPrice": true
+        }
+      ]
+    },
+    {
+      "name": "Stehtischhusse - bordeaux",
+      "description": "Elegante, passgenaue Husse aus blickdichtem Stretchstoff in edlem Bordeaux.",
+      "required": false,
+      "prices": [
+        {
+          "price": 4.0,
+          "priceType": {
+            "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+            "name": "Stückpreis",
+            "label": "/ Stk."
+          },
+          "defaultPrice": true
+        }
+      ]
+    },
+    {
+      "name": "Stehtischhusse - blau",
+      "description": "Elegante, passgenaue Husse aus blickdichtem Stretchstoff in stilvollem Blau.",
+      "required": false,
+      "prices": [
+        {
+          "price": 4.0,
+          "priceType": {
+            "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+            "name": "Stückpreis",
+            "label": "/ Stk."
+          },
+          "defaultPrice": true
+        }
+      ]
+    },
+    {
+      "name": "Top-Cover - weiß",
+      "description": "Dekorativer Tischüberwurf in klassischem Weiß – ideal als stilvolle Ergänzung zur Husse.",
+      "required": false,
+      "prices": [
+        {
+          "price": 2.0,
+          "priceType": {
+            "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+            "name": "Stückpreis",
+            "label": "/ Stk."
+          },
+          "defaultPrice": true
+        }
+      ]
+    },
+    {
+      "name": "Top-Cover - bordeaux",
+      "description": "Dekorativer Tischüberwurf in edlem Bordeaux – ideal als stilvolle Ergänzung zur Husse.",
+      "required": false,
+      "prices": [
+        {
+          "price": 2.0,
+          "priceType": {
+            "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+            "name": "Stückpreis",
+            "label": "/ Stk."
+          },
+          "defaultPrice": true
+        }
+      ]
+    },
+    {
+      "name": "Top-Cover - dunkelblau",
+      "description": "Dekorativer Tischüberwurf in stilvollem Dunkelblau – ideal als stilvolle Ergänzung zur Husse.",
+      "required": false,
+      "prices": [
+        {
+          "price": 2.0,
+          "priceType": {
+            "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+            "name": "Stückpreis",
+            "label": "/ Stk."
+          },
+          "defaultPrice": true
+        }
+      ]
+    },
+    {
+      "name": "Top-Cover - creme",
+      "description": "Dekorativer Tischüberwurf in dezentem Creme – ideal als stilvolle Ergänzung zur Husse.",
+      "required": false,
+      "prices": [
+        {
+          "price": 2.0,
+          "priceType": {
+            "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+            "name": "Stückpreis",
+            "label": "/ Stk."
+          },
+          "defaultPrice": true
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "type": "HINT",
+      "note": "Reinigung im Preis inbegriffen.",
+      "index": 0
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Abholung nach Absprache möglich.",
+      "index": 0
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Lieferung im Umkreis gegen Aufpreis verfügbar.",
+      "index": 1
+    }
+  ],
+  "imageName": "bf3f1148-f4be-4822-ae76-4bcbd25d085b.webp"
+}

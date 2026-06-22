@@ -1,0 +1,88 @@
+{
+  "name": "Teufel ROCKSTER",
+  "shortText": "Maximaler Sound. Mobil. Mächtig.",
+  "longText": "",
+  "description": "<h3>ROCKSTER mieten – Der Gigant unter den Bluetooth-Speakern</h3><p>Wenn du richtig Druck brauchst: Der ROCKSTER liefert kompromisslosen Sound für große Events, Partys oder Präsentationen.<p>Miete das mobile Event-Soundsystem mit DJ-Mischpult, Wechselakku und satten 450 Watt Leistung.<div style='margin:2rem 0'>Features im Überblick:<ul><li>2-Wege-System mit 450 Watt Class-D & AB-Verstärker<li>380-mm-Tieftöner + Hochtonhorn für klare Höhen & tiefen Bass<li>Bluetooth mit aptX für kabelloses Streaming in CD-Qualität<li>Integriertes 2-Kanal-DJ-Mischpult mit Crossfader & Klangregelung<li>Bis zu 20 Stunden Akkulaufzeit, Akku wechselbar<li>Vielseitige Anschlüsse: Mikrofon, Instrumente, Line-In, Kopfhörer<li>Robustes MDF-Gehäuse mit Rollen & Tragegriffen</ul></div><p>Ideal für DJs, Bands, Outdoor-Events oder spontane Jam-Sessions – der ROCKSTER ist ein Statement.",
+  "available": true,
+  "category": {
+    "id": "0bf33b0d-176a-46c4-b10b-1c9cb12bc557",
+    "name": "Tontechnik"
+  },
+  "prices": [
+    {
+      "price": "50",
+      "defaultPrice": true,
+      "priceType": {
+        "id": "5affe9b4-7aae-4447-8f79-046035771728",
+        "name": "Tagespreis",
+        "label": "/ Tag"
+      }
+    },
+    {
+      "price": "80",
+      "priceType": {
+        "id": "f9822a94-be08-472b-9ce2-bf11043366ec",
+        "name": "Wochenendpreis",
+        "label": "(Fr. - So.)"
+      }
+    }
+  ],
+  "options": [],
+  "notes": [
+    {
+      "type": "GENERAL",
+      "title": "Profi-Sound",
+      "note": "Ideal für große Gruppen und Events – kraftvoll und klar.",
+      "index": 0
+    },
+    {
+      "type": "GENERAL",
+      "title": "DJ-ready",
+      "note": "Integriertes Mischpult für Musik-Profis und Hobby-DJs.",
+      "index": 1
+    },
+    {
+      "type": "GENERAL",
+      "title": "Mobil & robust",
+      "note": "Mit Rollen und Griffen – perfekt für den Outdoor-Einsatz.",
+      "index": 2
+    },
+    {
+      "type": "HINT",
+      "note": "Kurze Einweisung bei Abholung inklusive.",
+      "index": 0
+    },
+    {
+      "type": "HINT",
+      "note": "Bitte Personalausweis zur Identifikation mitbringen.",
+      "index": 1
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Abholung nach Absprache möglich.",
+      "index": 0
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Lieferung im Umkreis gegen Aufpreis verfügbar.",
+      "index": 1
+    },
+    {
+      "type": "SECURITY",
+      "note": "Bei Abholung ist eine Kaution von 150 € in bar zu hinterlegen.",
+      "index": 0
+    },
+    {
+      "type": "SECURITY",
+      "note": "Rückgabe bei einwandfreiem Zustand – Kaution wird vollständig zurückerstattet.",
+      "index": 1
+    }
+  ],
+  "imageName": "76cde72e-7c07-4bb4-b6ea-4a21a99db13a.webp",
+  "galleryImages": [
+    {
+      "imageName": "22a00684-bd47-4203-929a-8d0654d67f67.webp",
+      "position": 0
+    }
+  ]
+}

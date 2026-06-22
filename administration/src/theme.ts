@@ -31,7 +31,7 @@ const COLORS = {
     background: {
         default: '#FAFAFA', // Neutral background for optimal readability
         paper: '#FFFFFF',
-        surface: '#F5F5F5', // For subtle elevation
+        surface: '#F8F9FA', // Enhanced for subtle elevation
         overlay: 'rgba(18, 15, 82, 0.04)', // Subtle overlay
     },
     text: {

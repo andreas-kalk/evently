@@ -1,0 +1,261 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_tbl_ingredient
+      author: AKA
+      preConditions:
+        - onFail: MARK_RAN
+          not:
+            - tableExists:
+                tableName: ingredient
+      changes:
+        - createTable:
+            tableName: ingredient
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: category_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: unit_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: bio
+                  type: boolean
+              - column:
+                  name: quantity
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: active
+                  type: boolean
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created
+                  type: datetime
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated
+                  type: datetime
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: ingredient
+            baseColumnNames: unit_id
+            referencedTableName: unit
+            referencedColumnNames: id
+            constraintName: fk_ingredient_unit
+            onDelete: NO ACTION
+            onUpdate: NO ACTION
+        - addForeignKeyConstraint:
+            baseTableName: ingredient
+            baseColumnNames: category_id
+            referencedTableName: category
+            referencedColumnNames: id
+            constraintName: fk_ingredient_category
+            onDelete: NO ACTION
+            onUpdate: NO ACTION
+  - changeSet:
+      id: create_tbl_ingredient_price
+      author: AKA
+      preConditions:
+        - onFail: MARK_RAN
+          not:
+            - tableExists:
+                tableName: ingredient_price
+      changes:
+        - createTable:
+            tableName: ingredient_price
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: price
+                  type: decimal(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: ingredient_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_updated
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: provider
+                  type: varchar(100)
+              - column:
+                  name: quantity
+                  type: decimal(10,2)
+              - column:
+                  name: price_per_kilo
+                  type: decimal(10,2)
+              - column:
+                  name: unit_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: ingredient_price
+            baseColumnNames: ingredient_id
+            referencedTableName: ingredient
+            referencedColumnNames: id
+            constraintName: fk_ingredient_price
+            onDelete: CASCADE
+            onUpdate: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: ingredient_price
+            baseColumnNames: unit_id
+            referencedTableName: unit
+            referencedColumnNames: id
+            constraintName: fk_ingredient_price_unit
+            onDelete: NO ACTION
+            onUpdate: NO ACTION
+  - changeSet:
+      id: create_tbl_nutrition_values
+      author: AKA
+      preConditions:
+        - onFail: MARK_RAN
+          not:
+            - tableExists:
+                tableName: nutrition_values
+      changes:
+        - createTable:
+            tableName: nutrition_values
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: energy
+                  type: integer
+              - column:
+                  name: protein
+                  type: integer
+              - column:
+                  name: carbohydrates
+                  type: integer
+              - column:
+                  name: fat
+                  type: integer
+              - column:
+                  name: fiber
+                  type: integer
+              - column:
+                  name: sugar
+                  type: integer
+              - column:
+                  name: salt
+                  type: integer
+              - column:
+                  name: saturated_fat
+                  type: integer
+        - addForeignKeyConstraint:
+            baseTableName: nutrition_values
+            baseColumnNames: id
+            referencedTableName: ingredient
+            referencedColumnNames: id
+            constraintName: fk_ingredient_nutrition
+  - changeSet:
+      id: create_tbl_ingredient_additive
+      author: AKA
+      preConditions:
+        - onFail: MARK_RAN
+          not:
+            - tableExists:
+                tableName: ingredient_additive
+      changes:
+        - createTable:
+            tableName: ingredient_additive
+            columns:
+              - column:
+                  name: ingredient_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: additive_code
+                  type: varchar(5)
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: ingredient_additive
+            columnNames: ingredient_id, additive_code
+            constraintName: pk_ingredient_additive
+        - addForeignKeyConstraint:
+            baseTableName: ingredient_additive
+            baseColumnNames: ingredient_id
+            referencedTableName: ingredient
+            referencedColumnNames: id
+            constraintName: fk_ingredient_additive_ingredient
+        - addForeignKeyConstraint:
+            baseTableName: ingredient_additive
+            baseColumnNames: additive_code
+            referencedTableName: additive
+            referencedColumnNames: code
+            constraintName: fk_ingredient_additive_additive
+  - changeSet:
+      id: create_tbl_ingredient_allergen
+      author: AKA
+      preConditions:
+        - onFail: MARK_RAN
+          not:
+            - tableExists:
+                tableName: ingredient_allergen
+      changes:
+        - createTable:
+            tableName: ingredient_allergen
+            columns:
+              - column:
+                  name: ingredient_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: allergen_code
+                  type: varchar(1)
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: ingredient_allergen
+            columnNames: ingredient_id, allergen_code
+            constraintName: pk_ingredient_allergen
+        - addForeignKeyConstraint:
+            baseTableName: ingredient_allergen
+            baseColumnNames: ingredient_id
+            referencedTableName: ingredient
+            referencedColumnNames: id
+            constraintName: fk_ingredient_allergen_ingredient
+        - addForeignKeyConstraint:
+            baseTableName: ingredient_allergen
+            baseColumnNames: allergen_code
+            referencedTableName: allergen
+            referencedColumnNames: code
+            constraintName: fk_ingredient_allergen_allergen

@@ -6,6 +6,7 @@ import java.util.UUID;
 
 import com.kalk.evently.backend.dto.ApiProtocol;
 import com.kalk.evently.backend.entity.Product;
+import com.kalk.evently.backend.masterdata.categories.CategoryMapper;
 
 /**
  * Mapper class for converting between Product entity and ProductDTO.
@@ -31,7 +32,7 @@ public class ProductMapper {
                 entity.getDescription(),
                 entity.isAvailable(),
                 entity.getImageName(),
-                ProductCategoryMapper.map(entity.getCategory()),
+                CategoryMapper.map(entity.getCategory()),
                 entity.getFeatures().stream().map(ProductFeatureMapper::map).toList(),
                 entity.getOptions().stream().map(ProductOptionMapper::map).toList(),
                 entity.getGalleryImages().stream().map(ProductImageMapper::map).toList(),
@@ -56,7 +57,7 @@ public class ProductMapper {
         product.setDescription(dto.description());
         product.setAvailable(dto.available());
         product.setImageName(dto.imageName());
-        product.setCategory(ProductCategoryMapper.map(dto.category()));
+        product.setCategory(CategoryMapper.mapProductCategory(dto.category()));
         product.setFeatures(Optional.ofNullable(dto.features()).map(f -> f.stream().map(ProductFeatureMapper::map).toList()).orElse(List.of()));
         product.setOptions(Optional.ofNullable(dto.options()).map(o -> o.stream().map(ProductOptionMapper::map).toList()).orElse(List.of()));
         product.setGalleryImages(Optional.ofNullable(dto.galleryImages()).map(g -> g.stream().map(ProductImageMapper::map).toList()).orElse(List.of()));

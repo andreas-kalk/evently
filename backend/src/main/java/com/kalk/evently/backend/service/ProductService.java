@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
 
+import com.kalk.evently.backend.BaseService;
 import com.kalk.evently.backend.entity.Product;
 import com.kalk.evently.backend.repo.ProductRepo;
 import org.springframework.stereotype.Service;

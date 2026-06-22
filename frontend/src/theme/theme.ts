@@ -1,32 +1,32 @@
 import type { Components, Theme } from '@mui/material/styles';
 import { createTheme } from '@mui/material/styles';
 
-// Color constants - Party Color Scheme (Optimized for Accessibility & UX)
+// evently Color Scheme - Based on evently Styleguide
 const COLORS = {
   primary: {
-    main: '#E67E22', // Darker Deep Saffron for better contrast (WCAG AA compliant)
-    light: '#F69835', // Original for decorative elements
-    dark: '#CA6D1D', // Even darker for high contrast needs
+    main: '#6A1B1A', // Bordeaux - Primärfarbe für Headlines, Buttons, Akzente
+    light: '#E6A5B3', // Rosé - Hintergrundflächen, Hover-Effekte
+    dark: '#4A1312', // Darker Bordeaux for high contrast
     gradient: {
-      start: '#E67E22',
-      end: '#CA6D1D',
+      start: '#FF5EAA', // Pink-Orange-Verlauf für dynamische Elemente
+      end: '#FFB347',
     },
     hover: {
-      start: '#CA6D1D',
-      end: '#B8611A',
+      start: '#E6A5B3', // Rosé für Hover-Effekte
+      end: '#D4939F',
     },
   },
   secondary: {
-    main: '#C1185C', // Darker Cerise for better contrast
-    light: '#DD355C', // Original for decorative elements
-    dark: '#A01548', // High contrast variant
+    main: '#7E3F8F', // Violett - Sekundärfarbe für Highlights, Icons
+    light: '#E6A5B3', // Rosé
+    dark: '#5D2E6B', // Darker Violett
     gradient: {
-      start: '#C1185C',
-      end: '#A01548',
+      start: '#7E3F8F',
+      end: '#5D2E6B',
     },
     hover: {
-      start: '#A01548',
-      end: '#8E1240',
+      start: '#9457A3',
+      end: '#7E3F8F',
     },
   },
   background: {
@@ -42,15 +42,25 @@ const COLORS = {
     disabled: '#BDBDBD', // Disabled state
     contrast: {
       primary: '#1A1A1A',
-      secondary: '#FFFFFF',
-      onPrimary: '#FFFFFF', // White text on primary colors
-      onSecondary: '#FFFFFF', // White text on secondary colors
+      secondary: '#FFFFFF', // Weiß - Text auf dunklem Hintergrund
+      onPrimary: '#FFFFFF', // White text on Bordeaux
+      onSecondary: '#FFFFFF', // White text on Violett
     },
   },
   accent: {
-    deepSaffron: '#F69835', // Decorative use only
-    cerise: '#DD355C', // Decorative use only
-    cetaceanBlue: '#120F52',
+    bordeaux: '#6A1B1A', // Bordeaux
+    violett: '#7E3F8F', // Violett
+    rose: '#E6A5B3', // Rosé
+    pinkOrangeGradient: {
+      start: '#FF5EAA',
+      end: '#FFB347',
+    },
+    goldBlackGradient: {
+      start: '#FFD700',
+      end: '#000000',
+    },
+    logoBlue: '#0000FF', // Bestehendes Logo-Element (geschätzt)
+    white: '#FFFFFF', // Weiß
     frenchLime: '#7BC142', // Darkened for better contrast
     steelPink: '#B91CB9', // Darkened for better contrast
     bananaYellow: '#F7C52D', // Darkened for better contrast
@@ -111,13 +121,12 @@ const COLORS = {
   },
 } as const;
 
-// Font constants - Optimized for readability and performance
+// evently Font constants - Based on evently Styleguide
 const FONTS = {
-  primary:
-    '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-  heading:
-    '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-  body: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  primary: '"Poppins", sans-serif', // Primäre Schriftart: Poppins
+  heading: '"Poppins", sans-serif', // Logo & Headlines: Poppins Bold / SemiBold
+  body: '"Poppins", sans-serif', // Fließtext: Poppins Regular
+  button: '"Poppins", sans-serif', // Buttons & Labels: Poppins Medium
   monospace:
     '"SF Mono", "Monaco", "Inconsolata", "Roboto Mono", "Droid Sans Mono", "Source Code Pro", monospace',
 } as const;
@@ -297,7 +306,7 @@ const createComponents = (): Components<Theme> => ({
       root: {
         borderRadius: SPACING.borderRadius.small,
         textTransform: 'none',
-        fontWeight: 500,
+        fontWeight: 500, // Poppins Medium für Buttons & Labels
         fontSize: FONT_SIZES.button.default,
         padding: SPACING.button.default,
         minHeight: SPACING.touchTarget.minimum,
@@ -318,18 +327,32 @@ const createComponents = (): Components<Theme> => ({
           minHeight: SPACING.touchTarget.comfortable,
         },
       },
-      containedPrimary: themeHelpers.gradientButton(
-        COLORS.primary.gradient.start,
-        COLORS.primary.gradient.end,
-        COLORS.primary.hover.start,
-        COLORS.primary.hover.end
-      ),
-      containedSecondary: themeHelpers.gradientButton(
-        COLORS.secondary.gradient.start,
-        COLORS.secondary.gradient.end,
-        COLORS.secondary.hover.start,
-        COLORS.secondary.hover.end
-      ),
+      // Button: Hintergrund Bordeaux, Text Weiß, Hover Rosé
+      containedPrimary: {
+        backgroundColor: COLORS.accent.bordeaux,
+        color: COLORS.accent.white,
+        '&:hover': {
+          backgroundColor: COLORS.accent.rose,
+          transform: 'translateY(-1px)',
+          boxShadow: `0 4px 12px ${COLORS.accent.bordeaux}40`,
+        },
+        '&:focus': {
+          boxShadow: `0 0 0 3px ${COLORS.shadows.focus}`,
+        },
+      },
+      // Call-to-Action: Pink-Orange-Verlauf mit weißem Text
+      containedSecondary: {
+        background: `linear-gradient(135deg, ${COLORS.accent.pinkOrangeGradient.start} 0%, ${COLORS.accent.pinkOrangeGradient.end} 100%)`,
+        color: COLORS.accent.white,
+        '&:hover': {
+          background: `linear-gradient(135deg, ${COLORS.accent.pinkOrangeGradient.start}E6 0%, ${COLORS.accent.pinkOrangeGradient.end}E6 100%)`,
+          transform: 'translateY(-1px)',
+          boxShadow: `0 4px 12px ${COLORS.accent.pinkOrangeGradient.start}40`,
+        },
+        '&:focus': {
+          boxShadow: `0 0 0 3px ${COLORS.shadows.focus}`,
+        },
+      },
       outlined: {
         borderColor: COLORS.primary.main,
         color: COLORS.primary.main,
@@ -538,14 +561,14 @@ export const theme = createTheme({
   },
   typography: {
     fontFamily: FONTS.primary,
-    // Optimized for SEO and readability
+    // evently Typography - Based on evently Styleguide
     h1: {
       fontFamily: FONTS.heading,
-      fontWeight: 700,
+      fontWeight: 700, // Poppins Bold für Headlines
       fontSize: FONT_SIZES.h1.default,
       lineHeight: FONT_SIZES.lineHeight.tight,
       letterSpacing: '-0.025em',
-      color: COLORS.text.primary,
+      color: COLORS.accent.bordeaux, // Bordeaux für Headlines
       [`@media (max-width:${BREAKPOINTS.tablet})`]: {
         fontSize: FONT_SIZES.h1.tablet,
       },
@@ -555,11 +578,11 @@ export const theme = createTheme({
     },
     h2: {
       fontFamily: FONTS.heading,
-      fontWeight: 600,
+      fontWeight: 600, // Poppins SemiBold für Headlines
       fontSize: FONT_SIZES.h2.default,
       lineHeight: FONT_SIZES.lineHeight.tight,
       letterSpacing: '-0.025em',
-      color: COLORS.text.primary,
+      color: COLORS.accent.violett, // Violett für Highlights
       [`@media (max-width:${BREAKPOINTS.tablet})`]: {
         fontSize: FONT_SIZES.h2.tablet,
       },
@@ -610,25 +633,28 @@ export const theme = createTheme({
     },
     body1: {
       fontFamily: FONTS.body,
+      fontWeight: 400, // Poppins Regular für Fließtext
       fontSize: FONT_SIZES.body1,
       lineHeight: FONT_SIZES.lineHeight.relaxed,
       color: COLORS.text.primary,
     },
     body2: {
       fontFamily: FONTS.body,
+      fontWeight: 400, // Poppins Regular für Fließtext
       fontSize: FONT_SIZES.body2,
       lineHeight: FONT_SIZES.lineHeight.normal,
       color: COLORS.text.secondary,
     },
     caption: {
       fontFamily: FONTS.body,
+      fontWeight: 400, // Poppins Regular
       fontSize: FONT_SIZES.caption,
       lineHeight: FONT_SIZES.lineHeight.normal,
       color: COLORS.text.tertiary,
     },
     button: {
-      fontFamily: FONTS.body,
-      fontWeight: 500,
+      fontFamily: FONTS.button,
+      fontWeight: 500, // Poppins Medium für Buttons & Labels
       fontSize: FONT_SIZES.button.default,
       lineHeight: 1,
       textTransform: 'none',

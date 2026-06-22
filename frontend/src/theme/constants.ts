@@ -1,29 +1,29 @@
-// Color constants - Party Color Scheme (Optimized for Accessibility & UX)
+// evently Color Scheme - Based on evently Styleguide
 export const COLORS = {
   primary: {
-    main: '#E67E22', // Darker Deep Saffron for better contrast (WCAG AA compliant)
-    light: '#F69835', // Original for decorative elements
-    dark: '#CA6D1D', // Even darker for high contrast needs
+    main: '#6A1B1A', // Bordeaux - Primärfarbe für Headlines, Buttons, Akzente
+    light: '#E6A5B3', // Rosé - Hintergrundflächen, Hover-Effekte
+    dark: '#4A1312', // Darker Bordeaux for high contrast
     gradient: {
-      start: '#E67E22',
-      end: '#CA6D1D',
+      start: '#FF5EAA', // Pink-Orange-Verlauf für dynamische Elemente
+      end: '#FFB347',
     },
     hover: {
-      start: '#CA6D1D',
-      end: '#B8611A',
+      start: '#E6A5B3', // Rosé für Hover-Effekte
+      end: '#D4939F',
     },
   },
   secondary: {
-    main: '#C1185C', // Darker Cerise for better contrast
-    light: '#DD355C', // Original for decorative elements
-    dark: '#A01548', // High contrast variant
+    main: '#7E3F8F', // Violett - Sekundärfarbe für Highlights, Icons
+    light: '#E6A5B3', // Rosé
+    dark: '#5D2E6B', // Darker Violett
     gradient: {
-      start: '#C1185C',
-      end: '#A01548',
+      start: '#7E3F8F',
+      end: '#5D2E6B',
     },
     hover: {
-      start: '#A01548',
-      end: '#8E1240',
+      start: '#9457A3',
+      end: '#7E3F8F',
     },
   },
   background: {
@@ -39,15 +39,25 @@ export const COLORS = {
     disabled: '#BDBDBD', // Disabled state
     contrast: {
       primary: '#1A1A1A',
-      secondary: '#FFFFFF',
-      onPrimary: '#FFFFFF', // White text on primary colors
-      onSecondary: '#FFFFFF', // White text on secondary colors
+      secondary: '#FFFFFF', // Weiß - Text auf dunklem Hintergrund
+      onPrimary: '#FFFFFF', // White text on Bordeaux
+      onSecondary: '#FFFFFF', // White text on Violett
     },
   },
   accent: {
-    deepSaffron: '#F69835', // Decorative use only
-    cerise: '#DD355C', // Decorative use only
-    cetaceanBlue: '#120F52',
+    bordeaux: '#6A1B1A', // Bordeaux
+    violett: '#7E3F8F', // Violett
+    rose: '#E6A5B3', // Rosé
+    pinkOrangeGradient: {
+      start: '#FF5EAA',
+      end: '#FFB347',
+    },
+    goldBlackGradient: {
+      start: '#FFD700',
+      end: '#000000',
+    },
+    logoBlue: '#0000FF', // Bestehendes Logo-Element (geschätzt)
+    white: '#FFFFFF', // Weiß
     frenchLime: '#7BC142', // Darkened for better contrast
     steelPink: '#B91CB9', // Darkened for better contrast
     bananaYellow: '#F7C52D', // Darkened for better contrast
@@ -89,8 +99,8 @@ export const COLORS = {
     900: '#212121',
   },
   shadows: {
-    primary: 'rgba(230, 126, 34, 0.25)',
-    secondary: 'rgba(193, 24, 92, 0.25)',
+    primary: 'rgba(106, 27, 26, 0.25)', // Bordeaux shadow
+    secondary: 'rgba(126, 63, 143, 0.25)', // Violett shadow
     success: 'rgba(46, 125, 50, 0.25)',
     warning: 'rgba(245, 124, 0, 0.25)',
     error: 'rgba(211, 47, 47, 0.25)',
@@ -108,13 +118,12 @@ export const COLORS = {
   },
 } as const;
 
-// Font constants - Optimized for readability and performance
+// evently Font constants - Based on evently Styleguide
 export const FONTS = {
-  primary:
-    '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-  heading:
-    '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-  body: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  primary: '"Poppins", sans-serif', // Primäre Schriftart: Poppins
+  heading: '"Poppins", sans-serif', // Logo & Headlines: Poppins Bold / SemiBold
+  body: '"Poppins", sans-serif', // Fließtext: Poppins Regular
+  button: '"Poppins", sans-serif', // Buttons & Labels: Poppins Medium
   monospace:
     '"SF Mono", "Monaco", "Inconsolata", "Roboto Mono", "Droid Sans Mono", "Source Code Pro", monospace',
 } as const;

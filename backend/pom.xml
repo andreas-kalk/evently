@@ -78,6 +78,12 @@
         </dependency>
 
         <dependency>
+            <groupId>dev.matrixlab</groupId>
+            <artifactId>webp4j</artifactId>
+            <version>1.2.0</version>
+        </dependency>
+
+        <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>
             <scope>runtime</scope>

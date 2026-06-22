@@ -11,6 +11,7 @@ import {
     ExpandMore,
     Help as HelpIcon,
     Inventory as InventoryIcon,
+    Kitchen as KitchenIcon,
     Language as LanguageIcon,
     Brightness7 as LightModeIcon,
     Logout as LogoutIcon,
@@ -19,6 +20,7 @@ import {
     Notifications as NotificationsIcon,
     Payment as PaymentIcon,
     People as PeopleIcon,
+    Restaurant as RestaurantIcon,
     Search as SearchIcon,
     Security as SecurityIcon,
     Settings as SettingsIcon,
@@ -49,6 +51,8 @@ import {
     useTheme
 } from '@mui/material';
 import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
 
 interface AppShellProps {
     children: React.ReactNode;
@@ -92,6 +96,33 @@ const sidebarItems = [
         path: '/customers',
     },
     {
+        id: 'catering',
+        label: 'Catering',
+        icon: <RestaurantIcon />,
+        path: '/catering',
+        children: [
+            { id: 'catering-overview', label: 'Übersicht', path: '/catering' },
+            { id: 'catering-new', label: 'Neue Planung', path: '/catering/plans/new' },
+        ]
+    },
+    {
+        id: 'ingredients',
+        label: 'Zutaten & Rezepte',
+        icon: <KitchenIcon />,
+        path: '/ingredients',
+        children: [
+            { id: 'ingredients-list', label: 'Zutaten', path: '/ingredients' },
+            { id: 'recipes-list', label: 'Rezepte', path: '/recipes' },
+            { id: 'recipes-new', label: 'Neues Rezept', path: '/recipes/new' },
+        ]
+    },
+    {
+        id: 'master-data',
+        label: 'Stammdaten',
+        icon: <SettingsIcon />,
+        path: '/master-data',
+    },
+    {
         id: 'analytics',
         label: 'Analytics',
         icon: <AnalyticsIcon />,
@@ -130,6 +161,9 @@ const bottomSidebarItems = [
 export const AppShell: React.FC<AppShellProps> = ({ children }) => {
     const theme = useTheme();
     const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+    const { user, logout } = useAuth();
+
+    const navigate = useNavigate();
 
     const [mobileOpen, setMobileOpen] = useState(false);
     const [notificationAnchorEl, setNotificationAnchorEl] = useState<null | HTMLElement>(null);
@@ -166,6 +200,10 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
         setLanguageAnchorEl(null);
     };
 
+    const handleNavigate = (path: string) => {
+        navigate(path);
+    }
+
     const handleExpandClick = (itemId: string) => {
         setExpandedItems(prev => ({
             ...prev,
@@ -175,6 +213,11 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
 
     const toggleDarkMode = () => {
         setDarkMode(!darkMode);
+    };
+
+    const handleLogout = () => {
+        logout();
+        handleMenuClose();
     };
 
     const drawer = (
@@ -207,7 +250,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                     <React.Fragment key={item.id}>
                         <ListItem disablePadding sx={{ mb: 0.5 }}>
                             <ListItemButton
-                                onClick={item.children ? () => handleExpandClick(item.id) : undefined}
+                                onClick={item.children ? () => handleExpandClick(item.id) : () => handleNavigate(item.path)}
                                 sx={{
                                     borderRadius: 2,
                                     '&:hover': {
@@ -251,6 +294,8 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                                     {item.children.map((childItem) => (
                                         <ListItem key={childItem.id} disablePadding sx={{ pl: 2 }}>
                                             <ListItemButton
+                                                component={Link}
+                                                to={childItem.path}
                                                 sx={{
                                                     borderRadius: 2,
                                                     pl: 6,
@@ -486,9 +531,12 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                 component="main"
                 sx={{
                     flexGrow: 1,
-                    p: { xs: 2, sm: 3 },
+                    p: { xs: 2 },
+                    py: { xs: 4 },
                     width: { md: `calc(100% - ${drawerWidth}px)` },
-                    mt: { xs: 7, sm: 8 },
+                    mt: { xs: 7 },
+                    ml: { xs: 0, lg: 4 },
+                    mr: { xs: 0, lg: 4 },
                     backgroundColor: 'grey.50',
                     minHeight: '100vh',
                 }}
@@ -588,10 +636,10 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
             >
                 <Box sx={{ p: 2, borderBottom: 1, borderColor: 'divider' }}>
                     <Typography variant="subtitle1" fontWeight={600}>
-                        Max Mustermann
+                        {user?.name || 'Benutzer'}
                     </Typography>
                     <Typography variant="body2" color="text.secondary">
-                        max@evently.com
+                        {user?.email || 'user@example.com'}
                     </Typography>
                 </Box>
                 <MenuItem onClick={handleMenuClose}>
@@ -608,7 +656,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
                     Sicherheit
                 </MenuItem>
                 <Divider />
-                <MenuItem onClick={handleMenuClose}>
+                <MenuItem onClick={handleLogout}>
                     <ListItemIcon><LogoutIcon /></ListItemIcon>
                     Abmelden
                 </MenuItem>

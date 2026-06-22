@@ -1,0 +1,39 @@
+{
+  "name": "Stehtischhussen - Top-Cover - dunkelblau",
+  "description": "<h3>Top-Cover für Stehtisch – Stilvolles Dunkelblau für elegante Events</h3><p>Setze dezente Farbakzente mit unserem hochwertigen Top-Cover in stilvollem Dunkelblau – perfekt abgestimmt auf deine Eventgestaltung.<p>Ideal als Ergänzung zur Stretchhusse in Dunkelblau oder als Kontrast zu helleren Hussenfarben.<div style='margin: 2rem 0'>Praktisch & dekorativ:<ul><li>Passend für Stehtische mit 70 cm Durchmesser<li>Pflegeleichtes, elastisches Material<li>Frisch gereinigt & sofort einsatzbereit<li>Farbe: stilvolles Dunkelblau</ul></div><p>Auch in weiteren Farben wie Weiß, Bordeaux oder Creme erhältlich – abgestimmt auf dein Eventdesign.",
+  "available": true,
+  "category": {
+    "id": "ea2dda8e-786b-4182-b6b3-15d14fb50c56",
+    "name": "Eventmöbel"
+  },
+  "prices": [
+    {
+      "price": 2.00,
+      "defaultPrice": true,
+      "priceType": {
+        "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+        "name": "Stückpreis",
+        "label": "/ Stk."
+      }
+    }
+  ],
+  "options": [],
+  "notes": [
+    {
+      "type": "HINT",
+      "note": "Reinigung im Preis inbegriffen.",
+      "index": 0
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Abholung nach Absprache möglich.",
+      "index": 0
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Lieferung im Umkreis gegen Aufpreis verfügbar.",
+      "index": 1
+    }
+  ],
+  "imageName": "b357385c-31bb-4be6-85c6-489d21846223.jpg"
+}

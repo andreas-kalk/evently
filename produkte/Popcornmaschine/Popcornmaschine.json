@@ -1,0 +1,117 @@
+{
+    "name": "&#127871; Popcornmaschine",
+    "shortText": "Frisch. Duftend. Unwiderstehlich.",
+    "longText": "",
+    "description": "<h3>Popcornmaschine mieten – Für Events, Feiern & Kindergeburtstage</h3>\n\n<p>Mach dein Event besonders mit frischem Popcorn!</p>\n<p>Miete eine klassische Popcornmaschine im Kino-Stil.</p>\n\n<div style=\"margin:2rem 0rem\">\n  Leistungsstark & einfach zu bedienen:\n  <ul>\n    <li>Edelstahlkessel mit Heizfunktion</li>\n    <li>Inkl. Portionierlöffel</li>\n    <li>Für ca. 50–80 Portionen pro Stunde geeignet</li>\n    <li>Betrieb über normale Steckdose</li>\n    <li>inkl. Reinigung</li>\n  </ul>\n</div>\n\n<p>Auf Wunsch inkl. Verbrauchsmaterial (Mais, Öl, Zucker)</p>",
+    "available": true,
+    "category": {
+        "id": "4a63ad88-24b5-46cf-bef5-764df019dd76",
+        "name": "Gastronomie"
+    },
+    "prices": [
+        {
+            "price": "40",
+            "defaultPrice": true,
+            "priceType": {
+                "id": "5affe9b4-7aae-4447-8f79-046035771728",
+                "name": "Tagespreis",
+                "label": "/ Tag"
+            }
+        },
+        {
+            "price": "70",
+            "priceType": {
+                "id": "f9822a94-be08-472b-9ce2-bf11043366ec",
+                "name": "Wochenendpreis",
+                "label": "(Mo. - Fr.)"
+            }
+        }
+    ],
+    "options": [
+        {
+            "name": "Starterset",
+            "description": "750g Popcornmais\n250ml Popcornöl\n300g Zucker",
+            "required": false,
+            "prices": [
+                {
+                    "priceType": {
+                        "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+                        "name": "Stückpreis",
+                        "label": "/ Stk."
+                    },
+                    "defaultPrice": true,
+                    "price": 10
+                }
+            ]
+        }
+    ],
+    "notes": [
+        {
+            "type": "GENERAL",
+            "title": "Einfache Bedienung",
+            "note": "Kurz eingewiesen & direkt startklar – ideal für Events ohne Technik‑Team.",
+            "index": 0
+        },
+        {
+            "type": "GENERAL",
+            "title": "Guter Zustand",
+            "note": "Professionell gewartetes Equipment für perfekte Ergebnisse.",
+            "index": 1
+        },
+        {
+            "type": "GENERAL",
+            "title": "Saubere Abwicklung",
+            "note": "Du konzentrierst dich auf dein Event, wir auf den Rest.",
+            "index": 2
+        },
+        {
+            "type": "HINT",
+            "note": "Der Verleih erfolgt mit kurzer Einweisung.",
+            "index": 0
+        },
+        {
+            "type": "HINT",
+            "note": "Bitte Personalausweis zur Identifikation mitbringen.",
+            "index": 1
+        },
+        {
+            "type": "HINT",
+            "note": "Reinigung und Wartung sind im Preis inbegriffen.",
+            "index": 2
+        },
+        {
+            "type": "DELIVERY",
+            "note": "Abholung nach Absprache möglich.",
+            "index": 0
+        },
+        {
+            "type": "DELIVERY",
+            "note": "Lieferung im Umkreis gegen Aufpreis verfügbar.",
+            "index": 1
+        },
+        {
+            "type": "SECURITY",
+            "note": "Bei Abholung ist eine Kaution von 100 € in bar zu hinterlegen.",
+            "index": 0
+        },
+        {
+            "type": "SECURITY",
+            "note": "Rückgabe bei einwandfreiem Zustand - Kaution wird vollständig zurückerstattet.",
+            "index": 1
+        }
+    ],
+    "imageName": "e7092e2b-6fe1-47ac-bd34-1bc6a9ab5bec.webp",
+	"galleryImages": [{
+		"imageName": "758592ed-55cd-43ed-a4a4-a3b8526dd287.webp",
+		"position": 0
+	},{
+		"imageName": "bb68744f-8443-46fb-814b-61e2f82f18a0.webp",
+		"position": 1
+	},{
+		"imageName": "8ccc65b0-f9f0-46af-b323-cdd325041eb8.webp",
+		"position": 2
+	},{
+		"imageName": "036d9798-7170-4c60-bb9d-d7d5125cf2dd.webp",
+		"position": 3
+	}]
+}

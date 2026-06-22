@@ -1,0 +1,84 @@
+{
+  "name": "Stehtischhusse - weiß",
+  "description": "<h3>Stretchhusse für Stehtisch 70 x 110 cm – Elegantes Weiß für jedes Event</h3><p>Verleihe deinem Event ein stilvolles Ambiente!<p>Die hochwertige Stretchhusse in Weiß passt perfekt auf handelsübliche Stehtische mit 70 cm Durchmesser und 110 cm Höhe.<div style='margin: 2rem 0'>Praktisch & elegant:<ul><li>Knitterarm & blickdicht<li>Rutschfester Sitz durch verstärkte Fußtaschen<li>Ideal für Hochzeiten, Messen, Partys & Firmenevents<li>Frisch gereinigt & einsatzbereit<li>Farbe: weiß</ul></div><p>Optional mit passender Tischplatte oder LED-Beleuchtung kombinierbar.",
+  "available": true,
+  "category": {
+    "id": "ea2dda8e-786b-4182-b6b3-15d14fb50c56",
+    "name": "Eventmöbel"
+  },
+  "prices": [
+    {
+      "price": 4.00,
+      "defaultPrice": true,
+      "priceType": {
+        "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+        "name": "Stückpreis",
+        "label": "/ Stk."
+      }
+    }
+  ],
+  "options": [
+    {
+      "name": "Top-Cover",
+      "description": "Dekorativer Tischüberwurf für Stehtische – ideal als stilvolle Ergänzung zur Husse, z. B. in Weiß oder passend zur Eventfarbe.",
+      "required": false,
+      "prices": [
+        {
+          "price": 2.0,
+          "priceType": {
+            "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+            "name": "Stückpreis",
+            "label": "/ Stk."
+          },
+          "defaultPrice": true
+        }
+      ]
+    },
+    {
+      "name": "Schleifenband",
+      "description": "Farbiges Schleifenband zur stilvollen Akzentuierung der Husse.",
+      "required": false,
+      "prices": [
+        {
+          "price": 1.0,
+          "priceType": {
+            "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+            "name": "Stückpreis",
+            "label": "/ Stk."
+          },
+          "defaultPrice": true
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "type": "GENERAL",
+      "title": "Verfügbare Farben",
+      "note": "Top-Cover sind in klassischem Weiß, edlem Bordeaux, Dunkelblau oder dezentem Creme verfügbar.",
+      "index": 0
+    },
+    {
+      "type": "GENERAL",
+      "title": "Farbauswahl",
+      "note": "Bitte Farbwunsch bei der Buchung angeben – individuelle Farbtöne sind je nach Verfügbarkeit möglich.",
+      "index": 1
+    },
+    {
+      "type": "HINT",
+      "note": "Reinigung im Preis inbegriffen.",
+      "index": 0
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Abholung nach Absprache möglich.",
+      "index": 0
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Lieferung im Umkreis gegen Aufpreis verfügbar.",
+      "index": 1
+    }
+  ],
+  "imageName": "fc4d44fd-0c3b-422d-ab82-de3f339dd6d5.webp"
+}

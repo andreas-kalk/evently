@@ -1,0 +1,39 @@
+{
+  "name": "Stehtischhussen - Top-Cover - weiß",
+  "description": "<h3>Top-Cover für Stehtisch – Klassisches Weiß für stilvolle Akzente</h3><p>Setze elegante Highlights auf deinem Event mit unserem hochwertigen Top-Cover in klassischem Weiß.<p>Ideal als Ergänzung zur Stretchhusse in edlem Bordeaux – für einen stilvollen Kontrast und ein gepflegtes Gesamtbild.<div style='margin: 2rem 0'>Praktisch & dekorativ:<ul><li>Passend für Stehtische mit 70 cm Durchmesser<li>Pflegeleichtes, elastisches Material<li>Frisch gereinigt & sofort einsatzbereit<li>Farbe: klassisches Weiß</ul></div><p>Auf Wunsch auch in weiteren Farben wie Bordeaux, Dunkelblau oder Creme erhältlich – abgestimmt auf dein Eventdesign.",
+  "available": true,
+  "category": {
+    "id": "ea2dda8e-786b-4182-b6b3-15d14fb50c56",
+    "name": "Eventmöbel"
+  },
+  "prices": [
+    {
+      "price": 2.00,
+      "defaultPrice": true,
+      "priceType": {
+        "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+        "name": "Stückpreis",
+        "label": "/ Stk."
+      }
+    }
+  ],
+  "options": [],
+  "notes": [
+    {
+      "type": "HINT",
+      "note": "Reinigung im Preis inbegriffen.",
+      "index": 0
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Abholung nach Absprache möglich.",
+      "index": 0
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Lieferung im Umkreis gegen Aufpreis verfügbar.",
+      "index": 1
+    }
+  ],
+  "imageName": "f847e78d-0f6f-4e72-a9ba-5471210a6e7a.jpg"
+}

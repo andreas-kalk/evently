@@ -1,0 +1,27 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="EventlyBackendApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+    <envs>
+      <env name="API_PASSWORD" value="password" />
+      <env name="API_USER" value="user" />
+      <env name="CORS_ALLOWED_ORIGINS" value="*" />
+      <env name="MAIL_FROM_ADDRESS" value="anfrage@event-ly.de" />
+      <env name="MAIL_FROM_LOGO_URL" value="https://www.event-ly.de/logo.png" />
+      <env name="MAIL_FROM_PHONE" value="0176 36 30 42 38" />
+      <env name="MAIL_FROM_WEBSITE" value="https://www.event-ly.de" />
+      <env name="MAIL_NOTIFICATION_TO" value="info@event-ly.de" />
+      <env name="SPRING_DATASOURCE_PASSWORD" value="nEj8zPikvZZDX6UgTbHJfDvE68ApXyfezG" />
+      <env name="SPRING_DATASOURCE_URL" value="jdbc:sqlserver://127.0.0.1:1433;databaseName=evently;encrypt=false" />
+      <env name="SPRING_DATASOURCE_USERNAME" value="evently" />
+      <env name="SPRING_MAIL_HOST" value="smtp.ionos.de" />
+      <env name="SPRING_MAIL_PASSWORD" value="L!AnJu14.02" />
+      <env name="SPRING_MAIL_PORT" value="587" />
+      <env name="SPRING_MAIL_USERNAME" value="request@event-ly.de" />
+    </envs>
+    <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+    <module name="backend" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.kalk.evently.backend.EventlyBackendApplication" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

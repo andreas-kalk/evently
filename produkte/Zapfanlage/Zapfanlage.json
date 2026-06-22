@@ -1,0 +1,93 @@
+{
+  "name": "Zapfanlage (Trockenkühler)",
+  "shortText": "Kalt. Kompakt. Zapfbereit.",
+  "longText": "",
+  "description": "<h3>Zapfanlage mieten – Für Partys, Events & Vereinsfeste</h3><p>Professionell zapfen wie in der Kneipe – ganz ohne Vorkühlung!<p>Miete die leistungsstarke Oprema Trockenkühl-Zapfanlage mit Edelstahlgehäuse.<div style='margin:2rem 0'>Leistungsstark & sofort einsatzbereit:<ul><li>Zapfbereit in nur 2–5 Minuten<li>60 Liter/h Zapfleistung bei 10 °C Temperaturdifferenz<li>1-leitig mit Kompensatorhahn & Tropfschale<li>Robustes Edelstahlgehäuse<li>Normale 230 V Steckdose genügt</ul></div><p>Ideal für 30–50 L Keg-Fässer – auf Wunsch inkl. CO₂-Flasche & Zapfkopf",
+  "available": true,
+  "category": {
+    "id": "4a63ad88-24b5-46cf-bef5-764df019dd76",
+    "name": "Gastronomie"
+  },
+  "prices": [
+    {
+      "price": "30",
+      "defaultPrice": true,
+      "priceType": {
+        "id": "5affe9b4-7aae-4447-8f79-046035771728",
+        "name": "Tagespreis",
+        "label": "/ Tag"
+      }
+    },
+    {
+      "price": "50",
+      "priceType": {
+        "id": "f9822a94-be08-472b-9ce2-bf11043366ec",
+        "name": "Wochenendpreis",
+        "label": "(Fr. - So.)"
+      }
+    }
+  ],
+  "options": [],
+  "notes": [
+    {
+      "type": "GENERAL",
+      "title": "Schnell einsatzbereit",
+      "note": "Kein Vorkühlen nötig – einfach anschließen & loszapfen.",
+      "index": 0
+    },
+    {
+      "type": "GENERAL",
+      "title": "Kompakt & mobil",
+      "note": "Passt auf jeden Tisch – ideal für Indoor & Outdoor.",
+      "index": 1
+    },
+    {
+      "type": "GENERAL",
+      "title": "Profi-Qualität",
+      "note": "Hochwertige Verarbeitung & zuverlässige Kühlleistung.",
+      "index": 2
+    },{
+      "type": "GENERAL",
+      "title": "Komplett mit Zubehör",
+      "note": "Inkl. CO₂-Flasche, Schlauchsystem & Tropfschale – alles dabei.",
+      "index": 3
+    },
+    {
+      "type": "HINT",
+      "note": "Kompatibel mit Standard-Keg-Fässern (5/8\" Gewindeanschluss).",
+      "index": 0
+    },
+    {
+      "type": "HINT",
+      "note": "Bitte Personalausweis zur Identifikation mitbringen.",
+      "index": 1
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Abholung nach Absprache möglich.",
+      "index": 0
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Lieferung im Umkreis gegen Aufpreis verfügbar.",
+      "index": 1
+    },
+    {
+      "type": "SECURITY",
+      "note": "Kaution in Höhe von 100 € bei Abholung in bar zu hinterlegen.",
+      "index": 0
+    },
+    {
+      "type": "SECURITY",
+      "note": "Rückgabe bei einwandfreiem Zustand – Kaution wird vollständig erstattet.",
+      "index": 1
+    }
+  ],
+  "imageName": "d4b79bc3-e9eb-461a-8b59-390144d952c7.webp",
+  "galleryImages": [
+    {
+      "imageName": "3b7fea8e-0737-432d-a0fc-971182613166.webp",
+      "position": 0
+    }
+  ]
+}

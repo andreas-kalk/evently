@@ -1,0 +1,28 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_tbl_additive
+      author: AKA
+      preConditions:
+        - onFail: MARK_RAN
+          not:
+            - tableExists:
+                tableName: additive
+      changes:
+        - createTable:
+            tableName: additive
+            columns:
+              - column:
+                  name: code
+                  type: varchar(5)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_additive
+              - column:
+                  name: name
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: varchar(1000)

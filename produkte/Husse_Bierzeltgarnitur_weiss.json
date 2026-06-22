@@ -1,0 +1,36 @@
+{
+  "name": "Husse für Bierzeltgarnitur - weiß",
+  "description": "<h3>Bierzeltgarniturhusse 220 x 50 cm – Elegantes Design für dein Event</h3><p>Setze stilvolle Akzente mit hochwertigen Hussen für Bierzeltgarnituren!<p>Die Hussen passen perfekt auf klassische Bierzeltgarnituren mit 220 cm Länge und 50 cm Breite und sorgen für ein gepflegtes Erscheinungsbild.<div style="margin:2rem 0">Praktisch & dekorativ:<ul><li>Farbe: zeitloses Weiß<li>Knitterarm & blickdicht<li>Stretchmaterial für perfekten Sitz<li>Frisch gereinigt & einsatzbereit<li>Ideal für Hochzeiten, Firmenfeiern & Gartenfeste</ul></div>",
+  "available": true,
+  "category": {
+    "id": "ea2dda8e-786b-4182-b6b3-15d14fb50c56",
+    "name": "Eventmöbel"
+  },
+  "prices": [{
+    "price": 8.00,
+    "defaultPrice": true,
+    "priceType": {
+      "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+      "name": "Stückpreis",
+      "label": "/ Stk."
+    }
+  }],
+  "options": [],
+  "notes": [{
+            "type": "HINT",
+            "note": "Reinigung im Preis inbegriffen.",
+            "index": 0
+        },
+        {
+            "type": "DELIVERY",
+            "note": "Abholung nach Absprache möglich.",
+            "index": 0
+        },
+        {
+            "type": "DELIVERY",
+            "note": "Lieferung im Umkreis gegen Aufpreis verfügbar.",
+            "index": 1
+        }
+  ],
+  "imageName": "stehtischhusse_weiss.jpg"
+}

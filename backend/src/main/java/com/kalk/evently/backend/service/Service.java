@@ -26,6 +26,8 @@ public interface Service<I, T> {
      */
     Optional<T> getElement(I id);
 
+    void deleteElement(I id);
+
     /**
      * Saves an element of type T.
      *

@@ -1,0 +1,109 @@
+{
+  "name": "Marktwagen – Candybar",
+  "description": "Dekorativer Marktwagen zur stilvollen Präsentation von Snacks, Süßigkeiten oder Getränken. Ideal als Candybar, Kaffeestation oder Fingerfood-Wagen bei Hochzeiten, Events und Feiern. Der Wagen ist weiß und verfügt über einen Baldachin, wahlweise in blau-weiß gestreift oder rosa mit weißen Punkten.<br><strong>Maße:</strong> 108 × 64 × 240 cm (L × B × H)<br><strong>Farben:</strong> Blau-Weiß gestreift oder Rosa mit weißen Punkten<br><strong>Verlustpreis:</strong> 428 €<br><strong>Hinweis:</strong> Lieferung erfolgt ohne Dekoration",
+  "available": true,
+  "category": {
+	"id": "4a63ad88-24b5-46cf-bef5-764df019dd76",
+	"name": "Gastronomie"
+  },
+  "prices": [{
+    "price": 60.00,
+    "defaultPrice": true,
+    "priceType": {
+        "id": "5affe9b4-7aae-4447-8f79-046035771728",
+        "name": "Tagespreis",
+        "label": "/ Tag"
+    },{
+    "price": 100.00,
+    "defaultPrice": true,
+    "priceType": {
+        "id": "f9822a94-be08-472b-9ce2-bf11043366ec",
+        "name": "Wochenendpreis",
+        "label": "(Mo. - Fr.)"
+    }
+  }],
+  "options": [
+    {
+      "name": "Deko & Gläser",
+      "description": "Dekorierter Wagen mit stilvollen Gläsern und Etageren – ideal für eigene Candy-Befüllung.<br>Enthält: Standard-Deko, Gläser, Etageren, Zangen, Papierfächer",
+      "required": false,
+	  "prices": [{ 
+			"price": 20.0,
+			"priceType": {
+				"id": "",
+				"name": "Stückpreis",
+				"label": "/ Stk."
+			},
+			"defaultPrice": true
+		}
+      ]
+    },{
+      "name": "Gefüllt & bereit",
+      "description": "Fix & fertig: Der Wagen kommt dekoriert und mit einer bunten Süßigkeiten-Mischung.<br>Enthält: Deko & Gläser + Süßigkeiten für ca. 30–50 Personen",
+      "required": false,
+	  "prices": [{ 
+			"price": 70.0,
+			"priceType": {
+				"id": "",
+				"name": "Stückpreis",
+				"label": "/ Stk."
+			},
+			"defaultPrice": true
+		}
+      ]
+    },{
+      "name": "Personalisiert",
+      "description": "Mit Wunsch-Deko, Farben, Logos oder Namensschildern – perfekt für individuelle Events.",
+      "required": false,
+	  "prices": [{ 
+			"price": 30.0,
+			"priceType": {
+				"id": "",
+				"name": "Stückpreis",
+				"label": "/ Stk."
+			},
+			"defaultPrice": true
+		}
+      ]
+    }
+  ],
+  "notes": [{
+            "type": "GENERAL",
+            "title": "Guter Zustand",
+            "note": "Professionell gewartetes Equipment für perfekte Ergebnisse.",
+            "index": 0
+        },
+        {
+            "type": "GENERAL",
+            "title": "Saubere Abwicklung",
+            "note": "Du konzentrierst dich auf dein Event, wir auf den Rest.",
+            "index": 1
+        },
+        {
+            "type": "HINT",
+            "note": "Bitte Personalausweis zur Identifikation mitbringen.",
+            "index": 0
+        },
+        {
+            "type": "DELIVERY",
+            "note": "Abholung nach Absprache möglich.",
+            "index": 0
+        },
+        {
+            "type": "DELIVERY",
+            "note": "Lieferung im Umkreis gegen Aufpreis verfügbar.",
+            "index": 1
+        },
+        {
+            "type": "SECURITY",
+            "note": "Bei Abholung ist eine Kaution von 100 € in bar zu hinterlegen.",
+            "index": 0
+        },
+        {
+            "type": "SECURITY",
+            "note": "Rückgabe bei einwandfreiem Zustand - Kaution wird vollständig zurückerstattet.",
+            "index": 1
+        }
+  ],
+  "imageName": "marktwagen_candybar.jpg"
+}

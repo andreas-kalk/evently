@@ -68,8 +68,9 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, "/requests").permitAll()
                         .requestMatchers(HttpMethod.POST, "/requests/messages").permitAll()
                         //                        .requestMatchers(HttpMethod.POST, "/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/**").authenticated()
-                        .anyRequest().authenticated()
+                        //                        .requestMatchers(HttpMethod.POST, "/**").authenticated()
+                        //                        .anyRequest().authenticated()
+                        .anyRequest().permitAll()
                 )
                 .httpBasic(Customizer.withDefaults())
                 .build();

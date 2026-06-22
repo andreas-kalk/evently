@@ -1,0 +1,39 @@
+{
+  "name": "Stehtischhussen - Top-Cover - creme",
+  "description": "<h3>Top-Cover für Stehtisch – Harmonisches Creme für stilvolle Events</h3><p>Verleihe deinem Event eine warme und einladende Note mit unserem hochwertigen Top-Cover in harmonischem Creme.<p>Ideal als Ergänzung zur Stretchhusse in Creme oder als sanfter Kontrast zu kräftigeren Farben wie Bordeaux oder Dunkelblau.<div style='margin: 2rem 0'>Praktisch & dekorativ:<ul><li>Passend für Stehtische mit 70 cm Durchmesser<li>Knitterarm & blickdicht<li>Frisch gereinigt & sofort einsatzbereit<li>Farbe: harmonisches Creme</ul></div><p>Auch in weiteren Farben wie Weiß, Bordeaux oder Dunkelblau erhältlich – abgestimmt auf dein Eventdesign.",
+  "available": true,
+  "category": {
+    "id": "ea2dda8e-786b-4182-b6b3-15d14fb50c56",
+    "name": "Eventmöbel"
+  },
+  "prices": [
+    {
+      "price": 2.00,
+      "defaultPrice": true,
+      "priceType": {
+        "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+        "name": "Stückpreis",
+        "label": "/ Stk."
+      }
+    }
+  ],
+  "options": [],
+  "notes": [
+    {
+      "type": "HINT",
+      "note": "Reinigung im Preis inbegriffen.",
+      "index": 0
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Abholung nach Absprache möglich.",
+      "index": 0
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Lieferung im Umkreis gegen Aufpreis verfügbar.",
+      "index": 1
+    }
+  ],
+  "imageName": "13867eaf-0637-48cc-af8d-76781f3fcacf.jpg"
+}

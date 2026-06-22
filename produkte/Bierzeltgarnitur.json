@@ -1,0 +1,64 @@
+{
+  "name": "Bierzeltgarnitur 220cm x 50cm",
+  "description": "Klassische Bierzeltgarnitur bestehend aus einem Tisch und zwei Bänken. Ideal für Feste, Veranstaltungen und Outdoor-Events. Robuste Holzplatten mit klappbarem Stahlgestell für einfachen Transport und platzsparende Lagerung.<br><strong>Maße Tisch:</strong> ca. 220 × 50 × 77 cm<br><strong>Maße Bank:</strong> ca. 220 × 25 × 48 cm<br><strong>Material:</strong> Holz (lackiert), Stahlgestell (grün pulverbeschichtet)<br><strong>Eigenschaften:</strong> wetterfest, stapelbar, leicht zu reinigen",
+  "available": true,
+  "category": {
+    "id": "ea2dda8e-786b-4182-b6b3-15d14fb50c56",
+    "name": "Eventmöbel"
+  },
+  "prices": [{
+    "price": 10.0,
+    "defaultPrice": true,
+    "priceType":  {
+        "id": "33272d4c-27e9-4828-bc54-808e88101c36",
+        "name": "Stückpreis",
+        "label": "/ Stk."
+    }
+  }],
+  "options": [{
+      "name": "Husse für Bierbank - weiß",
+      "description": "Elegante, passgenaue Husse aus blickdichtem Stretchstoff in zeitlosem Weiß.",
+      "required": false,
+	  "prices": [{ 
+			"price": 8,
+			"priceType": {
+				"id": "33272d4c-27e9-4828-bc54-808e88101c36",
+				"name": "Stückpreis",
+				"label": "/ Stk."
+			},
+			"defaultPrice": true
+		}
+      ]
+    },{
+      "name": "Husse für Bierbank - schwarz",
+      "description": "Elegante, passgenaue Husse aus blickdichtem Stretchstoff in edlem Schwarz.",
+      "required": false,
+	  "prices": [{ 
+			"price": 8,
+			"priceType": {
+				"id": "33272d4c-27e9-4828-bc54-808e88101c36",
+				"name": "Stückpreis",
+				"label": "/ Stk."
+			},
+			"defaultPrice": true
+		}
+      ]
+    }],
+  "notes": [ 
+        {
+            "type": "HINT",
+            "note": "Reinigung im Preis inbegriffen.",
+            "index": 0
+        },
+        {
+            "type": "DELIVERY",
+            "note": "Abholung nach Absprache möglich.",
+            "index": 0
+        },
+        {
+            "type": "DELIVERY",
+            "note": "Lieferung im Umkreis gegen Aufpreis verfügbar.",
+            "index": 1
+  }],
+  "imageName": "bierzeltgarnitur_standard.jpg"
+}

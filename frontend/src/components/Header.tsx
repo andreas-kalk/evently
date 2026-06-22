@@ -19,6 +19,7 @@ import {
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
+import { eventlyTheme } from '../theme';
 import { CartButton } from './CartButton';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
@@ -53,7 +54,7 @@ export const Header: React.FC = () => {
         sx={{
           backgroundColor: 'white',
           boxShadow: '0 2px 10px rgba(0, 0, 0, 0.1)',
-          borderBottom: `3px solid ${theme.palette.primary.main}`,
+          borderBottom: `3px solid ${theme.palette.primary.main}`, // Bordeaux border
         }}
       >
         <Toolbar
@@ -63,7 +64,7 @@ export const Header: React.FC = () => {
             px: { xs: 1, sm: 2, md: 3 },
           }}
         >
-          {/* Logo */}
+          {/* Logo - evently Styleguide: Bordeaux auf Weiß */}
           <Typography
             component={Link}
             to='/'
@@ -73,9 +74,12 @@ export const Header: React.FC = () => {
               alignItems: 'center',
               gap: 1,
               textDecoration: 'none',
-              color: theme.palette.secondary.main,
-              fontWeight: 'bold',
+              ...eventlyTheme.logo.bordeaux, // Bordeaux auf Weiß
+              fontFamily: '"Poppins", sans-serif',
+              fontWeight: 700, // Poppins Bold für Logo
               fontSize: { xs: '1.5rem', sm: '1.8rem' },
+              minHeight: eventlyTheme.logoSpacing.minHeight, // 40px minimale Höhe
+              padding: eventlyTheme.logoSpacing.protectionZone, // Schutzzone
             }}
           >
             <img

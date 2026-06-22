@@ -1,24 +1,17 @@
 package com.kalk.evently.backend.dto;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * This class defines the API protocol for the backend service.
  * It contains data transfer objects (DTOs) used in API communication.
  */
 public class ApiProtocol {
-
-    /**
-     * Data Transfer Object representing a Product Category.
-     *
-     * @param id the unique identifier of the product category
-     * @param name the name of the product category
-     */
-    public record ProductCategoryDTO(Optional<String> id, String name) {
-
-    }
 
     /**
      * Data Transfer Object representing a Price Type.
@@ -122,7 +115,7 @@ public class ApiProtocol {
      * @param metadata the metadata associated with the product
      */
     public record ProductDTO(Optional<String> id, String key, String name, String shortText, String description, Boolean available, String imageName,
-                             ProductCategoryDTO category, Collection<ProductFeatureDTO> features, Collection<ProductOptionDTO> options,
+                             CategoryDTO category, Collection<ProductFeatureDTO> features, Collection<ProductOptionDTO> options,
                              Collection<ProductImageDTO> galleryImages, Collection<ProductNoteDTO> notes, Collection<PriceDTO> prices,
                              ProductMetadataDTO metadata) {
 
@@ -205,6 +198,70 @@ public class ApiProtocol {
      * @param success indicates if the upload was successful
      */
     public record ImageUploadResponse(String filename, String message, boolean success) {
+
+    }
+
+    public record UnitDTO(Optional<String> id, String shortName, String name) {
+
+    }
+
+    public record IngredientPriceDTO(Optional<String> id, BigDecimal price, LocalDateTime date, String provider,
+                                     BigDecimal quantity, BigDecimal pricePerKilo, UnitDTO unit) {
+
+    }
+
+    public record IngredientDTO(Optional<String> id, String name, CategoryDTO category, boolean bio, Integer quantity, UnitDTO unit,
+                                Collection<IngredientPriceDTO> prices, Set<AllergenDTO> allergens, Set<AdditiveDTO> additives,
+                                Optional<NutritionValuesDTO> nutritionValues, boolean active, Optional<LocalDateTime> created,
+                                Optional<LocalDateTime> updated) {
+
+    }
+
+    public record AllergenDTO(String id, String name, String description) {
+
+    }
+
+    public record AdditiveDTO(String id, String name, String description) {
+
+    }
+
+    public record NutritionValuesDTO(Integer energy, Integer protein, Integer carbohydrates, Integer fat, Integer fiber, Integer sugar, Integer salt,
+                                     Integer saturatedFat) {
+
+    }
+
+    public record CategoryDTO(Optional<String> id, String name, String description) {
+
+    }
+
+    public record RecipeDTO(Optional<String> id, String title, String description, String instructions, String notes, String imageName,
+                            Collection<RecipeImageDTO> galleryImages, BigDecimal totalQuantity, Integer estimatedTime, UnitDTO baseUnit,
+                            CategoryDTO category, Collection<RecipeIngredientDTO> ingredients, Collection<SubRecipeDTO> ingredientRecipes,
+                            Collection<RecipePortionDTO> portions, Collection<RecipeCalculationDTO> calculations, Collection<AllergenDTO> allergens,
+                            Collection<AdditiveDTO> additives, boolean active, LocalDateTime createdAt, Optional<LocalDateTime> updatedAt) {
+
+    }
+
+    public record SubRecipeDTO(Optional<String> id, RecipeDTO recipe, BigDecimal quantity, UnitDTO unit, BigDecimal cost) {
+
+    }
+
+    public record RecipeIngredientDTO(Optional<String> id, IngredientDTO ingredient, BigDecimal quantity, UnitDTO unit, BigDecimal cost) {
+
+    }
+
+    public record RecipeImageDTO(Optional<String> id, String imageName, Integer position) {
+
+    }
+
+    public record RecipePortionDTO(Optional<String> id, Integer quantity, UnitDTO unit) {
+
+    }
+
+    public record RecipeCalculationDTO(Optional<String> id, String label, BigDecimal portionSize, UnitDTO portionUnit,
+                                       BigDecimal portionsCount, BigDecimal costOfGoods, BigDecimal sellingPrice,
+                                       BigDecimal grossMargin, BigDecimal grossMarginPercent, BigDecimal fixedCosts,
+                                       BigDecimal contributionMargin, BigDecimal netMargin, BigDecimal netMarginPercent) {
 
     }
 }

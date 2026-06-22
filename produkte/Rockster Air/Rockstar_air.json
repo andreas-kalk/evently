@@ -1,0 +1,89 @@
+
+{
+  "name": "🔊 Teufel ROCKSTER AIR",
+  "shortText": "Kompakt. Kraftvoll. Kabellos.",
+  "longText": "",
+  "description": "<h3>ROCKSTER AIR mieten – Für Partys, Präsentationen & Outdoor-Events</h3><p>Bring satten Sound auf dein Event! Der ROCKSTER AIR liefert kraftvollen Klang, wo immer du ihn brauchst.</p><p>Miete den mobilen Bluetooth-Lautsprecher mit Profi-Sound und Akku-Power.</p><div style='margin:2rem 0'>Leistungsstark & vielseitig einsetzbar:<ul><li>2-Wege-System mit 120 Watt Gesamtleistung</li><li>Bluetooth mit aptX für kabelloses Streaming</li><li>Integrierter Akku für bis zu 30 Stunden Laufzeit</li><li>Mehrere Eingänge (Mikrofon, Instrumente, Line-In)</li><li>Robustes Gehäuse mit Tragegriff</li></ul></div><p>Ideal für DJs, Moderationen oder spontane Musik-Sessions – drinnen wie draußen.",
+  "available": true,
+  "category": {
+    "id": "0bf33b0d-176a-46c4-b10b-1c9cb12bc557",
+    "name": "Tontechnik"
+  },
+  "prices": [
+    {
+      "price": "25",
+      "defaultPrice": true,
+      "priceType": {
+        "id": "5affe9b4-7aae-4447-8f79-046035771728",
+        "name": "Tagespreis",
+        "label": "/ Tag"
+      }
+    },
+    {
+      "price": "40",
+      "priceType": {
+        "id": "f9822a94-be08-472b-9ce2-bf11043366ec",
+        "name": "Wochenendpreis",
+        "label": "(Fr. - So.)"
+      }
+    }
+  ],
+  "options": [],
+  "notes": [
+    {
+      "type": "GENERAL",
+      "title": "Einfache Bedienung",
+      "note": "Bluetooth verbinden & loslegen – keine Vorkenntnisse nötig.",
+      "index": 0
+    },
+    {
+      "type": "GENERAL",
+      "title": "Klangstark",
+      "note": "Satter Sound auch bei größeren Gruppen – ideal für Outdoor.",
+      "index": 1
+    },
+    {
+      "type": "GENERAL",
+      "title": "Flexibel einsetzbar",
+      "note": "Ob Musik, Sprache oder Instrumente – alles ist möglich.",
+      "index": 2
+    },
+    {
+      "type": "HINT",
+      "note": "Kurze Einweisung bei Abholung inklusive.",
+      "index": 0
+    },
+    {
+      "type": "HINT",
+      "note": "Bitte Personalausweis zur Identifikation mitbringen.",
+      "index": 1
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Abholung nach Absprache möglich.",
+      "index": 0
+    },
+    {
+      "type": "DELIVERY",
+      "note": "Lieferung im Umkreis gegen Aufpreis verfügbar.",
+      "index": 1
+    },
+    {
+      "type": "SECURITY",
+      "note": "Bei Abholung ist eine Kaution von 100 € in bar zu hinterlegen.",
+      "index": 0
+    },
+    {
+      "type": "SECURITY",
+      "note": "Rückgabe bei einwandfreiem Zustand – Kaution wird vollständig zurückerstattet.",
+      "index": 1
+    }
+  ],
+  "imageName": "5717bf17-c72c-458e-a0ee-413daeb52c58.webp",
+  "galleryImages": [
+    {
+      "imageName": "186ea02d-ae38-4e3d-a14b-688fcef91b68.webp",
+      "position": 0
+    }
+  ]
+}

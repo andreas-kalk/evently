@@ -2,7 +2,6 @@ package com.kalk.evently.backend.service;
 
 import java.awt.image.BufferedImage;
 import java.io.File;
-import java.io.IOException;
 import java.io.InputStream;
 import java.net.MalformedURLException;
 import java.nio.file.Files;
@@ -13,6 +12,7 @@ import java.util.UUID;
 
 import javax.imageio.ImageIO;
 
+import dev.matrixlab.webp4j.NativeWebP;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -82,71 +82,88 @@ public class ImageService {
                     return Optional.empty();
                 }
 
-                // Write as WebP format
+                // Convert BufferedImage to WebP using NativeWebP
                 File outputFile = targetPath.toFile();
-                boolean success = ImageIO.write(originalImage, "webp", outputFile);
 
-                if (success) {
+                // Extract RGB array from BufferedImage
+                byte[] rgbData = getRGBArray(originalImage);
+                if (rgbData == null) {
+                    log.warn("Failed to extract RGB data from image");
+                    return Optional.empty();
+                }
+
+                // Use NativeWebP encoder with RGB data (4 parameters: data, width, height, stride)
+                NativeWebP webPEncoder = new NativeWebP();
+                int width = originalImage.getWidth();
+                int height = originalImage.getHeight();
+                int stride = width * 3; // 3 bytes per pixel (RGB)
+
+                byte[] webpData = webPEncoder.encodeLosslessRGB(
+                        rgbData,
+                        width,
+                        height,
+                        stride
+                );
+
+                if (webpData != null && webpData.length > 0) {
+                    // Write WebP data to file
+                    try (java.io.FileOutputStream fos = new java.io.FileOutputStream(outputFile)) {
+                        fos.write(webpData);
+                    }
+                } else {
+                    log.warn("WebP encoding returned empty data");
+                    return Optional.empty();
+                }
+
+                if (outputFile.exists() && outputFile.length() > 0) {
                     log.info("Successfully converted and saved image as: {}", filename);
                     return Optional.of(filename);
                 } else {
-                    log.warn("Failed to write image as WebP format");
+                    log.warn("Failed to write image as WebP format - output file is empty or doesn't exist");
                     return Optional.empty();
                 }
             }
-        } catch (IOException e) {
+        } catch (Exception e) {
             log.error("Error converting image to WebP: {}", e.getMessage(), e);
             return Optional.empty();
         }
     }
 
     /**
-     * Converts an image from InputStream to WebP format and saves it to the storage path.
+     * Alternative method to get RGB array using more efficient bulk operations.
+     * This method is faster for large images.
      *
-     * @param inputStream the image input stream
-     * @param originalFilename the original filename for logging purposes
-     * @return the filename of the saved WebP image, or empty if conversion failed
+     * @param image the BufferedImage to extract RGB data from
+     * @return byte array containing RGB values, or null if extraction fails
      */
-    public Optional<String> convertAndSaveAsWebP(InputStream inputStream, String originalFilename) {
-        if (inputStream == null) {
-            log.warn("InputStream is null");
-            return Optional.empty();
+    private byte[] getRGBArray(BufferedImage image) {
+        if (image == null) {
+            return null;
         }
 
+        int width = image.getWidth();
+        int height = image.getHeight();
+
         try {
-            // Generate unique filename with .webp extension
-            String filename = UUID.randomUUID().toString() + ".webp";
-            Path storagePath = Paths.get(imageStoragePath);
+            // Get RGB data in bulk
+            int[] rgbData = image.getRGB(0, 0, width, height, null, 0, width);
 
-            // Create storage directory if it doesn't exist
-            if (!Files.exists(storagePath)) {
-                Files.createDirectories(storagePath);
+            // Convert to byte array
+            byte[] rgbArray = new byte[width * height * 3];
+            int index = 0;
+
+            for (int rgb : rgbData) {
+                rgbArray[index++] = (byte) ((rgb >> 16) & 0xFF); // Red
+                rgbArray[index++] = (byte) ((rgb >> 8) & 0xFF);  // Green
+                rgbArray[index++] = (byte) (rgb & 0xFF);         // Blue
             }
 
-            Path targetPath = storagePath.resolve(filename);
+            log.debug("Extracted RGB array (fast method) from {}x{} image, size: {} bytes", width, height, rgbArray.length);
+            return rgbArray;
 
-            // Read the original image
-            BufferedImage originalImage = ImageIO.read(inputStream);
-
-            if (originalImage == null) {
-                log.warn("Could not read image from InputStream: {}", originalFilename);
-                return Optional.empty();
-            }
-
-            // Write as WebP format
-            File outputFile = targetPath.toFile();
-            boolean success = ImageIO.write(originalImage, "webp", outputFile);
-
-            if (success) {
-                log.info("Successfully converted and saved image as: {}", filename);
-                return Optional.of(filename);
-            } else {
-                log.warn("Failed to write image as WebP format");
-                return Optional.empty();
-            }
-        } catch (IOException e) {
-            log.error("Error converting image to WebP: {}", e.getMessage(), e);
-            return Optional.empty();
+        } catch (Exception e) {
+            log.error("Failed to extract RGB array (fast method) from BufferedImage: {}", e.getMessage(), e);
+            return null;
         }
     }
 }

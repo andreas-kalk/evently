@@ -1,0 +1,483 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_tbl_recipe
+      author: AKA
+      preConditions:
+        - onFail: MARK_RAN
+          not:
+            - tableExists:
+                tableName: recipe
+      changes:
+        - createTable:
+            tableName: recipe
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_recipe
+              - column:
+                  name: name
+                  type: varchar(150)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: varchar(1000)
+              - column:
+                  name: image_name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: instructions
+                  type: varchar(4000)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: notes
+                  type: varchar(2000)
+              - column:
+                  name: total_quantity
+                  type: decimal(10,2)
+              - column:
+                  name: estimated_time
+                  type: integer
+              - column:
+                  name: base_unit_id
+                  type: uniqueidentifier
+              - column:
+                  name: category_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: active
+                  type: boolean
+                  defaultValueBoolean: true
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created
+                  type: datetime
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated
+                  type: datetime
+        - addForeignKeyConstraint:
+            baseTableName: recipe
+            baseColumnNames: base_unit_id
+            referencedTableName: unit
+            referencedColumnNames: id
+            constraintName: fk_recipe_base_unit
+            onDelete: NO ACTION
+            onUpdate: NO ACTION
+        - addForeignKeyConstraint:
+            baseTableName: recipe
+            baseColumnNames: category_id
+            referencedTableName: category
+            referencedColumnNames: id
+            constraintName: fk_recipe_category
+            onDelete: NO ACTION
+            onUpdate: NO ACTION
+  - changeSet:
+      id: create_tbl_recipe_image
+      author: AKA
+      preConditions:
+        - onFail: MARK_RAN
+          not:
+            - tableExists:
+                tableName: recipe_image
+      changes:
+        - createTable:
+            tableName: recipe_image
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_recipe_image
+              - column:
+                  name: recipe_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: image_name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: position
+                  type: integer
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: recipe_image
+            baseColumnNames: recipe_id
+            referencedTableName: recipe
+            referencedColumnNames: id
+            constraintName: fk_recipe_image_recipe
+            onDelete: CASCADE
+            onUpdate: CASCADE
+  - changeSet:
+      id: create_tbl_recipe_portion
+      author: AKA
+      preConditions:
+        - onFail: MARK_RAN
+          not:
+            - tableExists:
+                tableName: recipe_portion
+      changes:
+        - createTable:
+            tableName: recipe_portion
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_recipe_portion
+              - column:
+                  name: recipe_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: quantity
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: unit_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: recipe_portion
+            baseColumnNames: recipe_id
+            referencedTableName: recipe
+            referencedColumnNames: id
+            constraintName: fk_recipe_portion_recipe
+        - addForeignKeyConstraint:
+            baseTableName: recipe_portion
+            baseColumnNames: unit_id
+            referencedTableName: unit
+            referencedColumnNames: id
+            constraintName: fk_recipe_portion_unit
+  - changeSet:
+      id: create_tbl_recipe_calculation
+      author: AKA
+      preConditions:
+        - onFail: MARK_RAN
+          not:
+            - tableExists:
+                tableName: recipe_calculation
+      changes:
+        - createTable:
+            tableName: recipe_calculation
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_recipe_calculation
+              - column:
+                  name: recipe_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: label
+                  type: varchar(70)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: cost_of_goods
+                  type: decimal(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: selling_price
+                  type: decimal(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: gross_margin
+                  type: decimal(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: gross_margin_percentage
+                  type: decimal(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: fixed_costs
+                  type: decimal(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: contribution_margin
+                  type: decimal(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: net_margin
+                  type: decimal(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: net_margin_percentage
+                  type: decimal(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: portion_size
+                  type: decimal(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: portion_unit_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: portion_count
+                  type: decimal(10,2)
+        - addForeignKeyConstraint:
+            baseTableName: recipe_calculation
+            baseColumnNames: recipe_id
+            referencedTableName: recipe
+            referencedColumnNames: id
+            constraintName: fk_recipe_calculation_recipe
+        - addForeignKeyConstraint:
+            baseTableName: recipe_calculation
+            baseColumnNames: portion_unit_id
+            referencedTableName: unit
+            referencedColumnNames: id
+            constraintName: fk_recipe_calculation_portion_unit
+  - changeSet:
+      id: create_tbl_recipe_subrecipe
+      author: AKA
+      preConditions:
+        - onFail: MARK_RAN
+          not:
+            - tableExists:
+                tableName: recipe_subrecipe
+      changes:
+        - createTable:
+            tableName: recipe_subrecipe
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_recipe_subrecipe
+              - column:
+                  name: parent_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: recipe_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: quantity
+                  type: decimal(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: unit_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: cost
+                  type: decimal(10,2)
+        - addForeignKeyConstraint:
+            baseTableName: recipe_subrecipe
+            baseColumnNames: parent_id
+            referencedTableName: recipe
+            referencedColumnNames: id
+            constraintName: fk_recipe_subrecipe_parent
+            onDelete: CASCADE
+            onUpdate: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: recipe_subrecipe
+            baseColumnNames: recipe_id
+            referencedTableName: recipe
+            referencedColumnNames: id
+            constraintName: fk_recipe_subrecipe_recipe
+            onDelete: NO ACTION
+            onUpdate: NO ACTION
+        - addForeignKeyConstraint:
+            baseTableName: recipe_subrecipe
+            baseColumnNames: unit_id
+            referencedTableName: unit
+            referencedColumnNames: id
+            constraintName: fk_recipe_subrecipe_unit
+            onDelete: NO ACTION
+            onUpdate: NO ACTION
+  - changeSet:
+      id: create_tbl_recipe_ingredient
+      author: AKA
+      preConditions:
+        - onFail: MARK_RAN
+          not:
+            - tableExists:
+                tableName: recipe_ingredient
+      changes:
+        - createTable:
+            tableName: recipe_ingredient
+            columns:
+              - column:
+                  name: id
+                  type: uniqueidentifier
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                    primaryKeyName: pk_recipe_ingredient
+              - column:
+                  name: recipe_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: ingredient_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: quantity
+                  type: decimal(10,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: unit_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: cost
+                  type: decimal(10,2)
+        - addForeignKeyConstraint:
+            baseTableName: recipe_ingredient
+            baseColumnNames: recipe_id
+            referencedTableName: recipe
+            referencedColumnNames: id
+            constraintName: fk_recipe_ingredient_recipe
+            onDelete: CASCADE
+            onUpdate: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: recipe_ingredient
+            baseColumnNames: ingredient_id
+            referencedTableName: ingredient
+            referencedColumnNames: id
+            constraintName: fk_recipe_ingredient_ingredient
+            onDelete: NO ACTION
+            onUpdate: NO ACTION
+        - addForeignKeyConstraint:
+            baseTableName: recipe_ingredient
+            baseColumnNames: unit_id
+            referencedTableName: unit
+            referencedColumnNames: id
+            constraintName: fk_recipe_ingredient_unit
+            onDelete: NO ACTION
+            onUpdate: NO ACTION
+  - changeSet:
+      id: create_tbl_recipe_allergen
+      author: AKA
+      preConditions:
+        - onFail: MARK_RAN
+          not:
+            - tableExists:
+                tableName: recipe_allergen
+      changes:
+        - createTable:
+            tableName: recipe_allergen
+            columns:
+              - column:
+                  name: recipe_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: allergen_code
+                  type: varchar(1)
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: recipe_allergen
+            columnNames: recipe_id, allergen_code
+            constraintName: pk_recipe_allergen
+        - addForeignKeyConstraint:
+            baseTableName: recipe_allergen
+            baseColumnNames: recipe_id
+            referencedTableName: recipe
+            referencedColumnNames: id
+            constraintName: fk_recipe_allergen_recipe
+            onDelete: CASCADE
+            onUpdate: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: recipe_allergen
+            baseColumnNames: allergen_code
+            referencedTableName: allergen
+            referencedColumnNames: code
+            constraintName: fk_recipe_allergen_allergen
+            onDelete: NO ACTION
+            onUpdate: NO ACTION
+  - changeSet:
+      id: create_tbl_recipe_additive
+      author: AKA
+      preConditions:
+        - onFail: MARK_RAN
+          not:
+            - tableExists:
+                tableName: recipe_additive
+      changes:
+        - createTable:
+            tableName: recipe_additive
+            columns:
+              - column:
+                  name: recipe_id
+                  type: uniqueidentifier
+                  constraints:
+                    nullable: false
+              - column:
+                  name: additive_code
+                  type: varchar(5)
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: recipe_additive
+            columnNames: recipe_id, additive_code
+            constraintName: pk_recipe_additive
+        - addForeignKeyConstraint:
+            baseTableName: recipe_additive
+            baseColumnNames: recipe_id
+            referencedTableName: recipe
+            referencedColumnNames: id
+            constraintName: fk_recipe_additive_recipe
+            onDelete: CASCADE
+            onUpdate: CASCADE
+        - addForeignKeyConstraint:
+            baseTableName: recipe_additive
+            baseColumnNames: additive_code
+            referencedTableName: additive
+            referencedColumnNames: code
+            constraintName: fk_recipe_additive_additive
+            onDelete: NO ACTION
+            onUpdate: NO ACTION
